@@ -1,7 +1,8 @@
 export const apiFaqUi = {
   en: {
     home: 'Home', api: 'Payment API', label: 'API Q&A',
-    portal: 'Open the Business Portal',
+    portal: 'Open the Business Portal', docs: 'Open API Docs',
+    docsTitle: 'API Docs', docsBody: 'Integration guides, code examples and the API reference.',
     portalTitle: 'Business Portal', portalBody: 'Manage your business, API access and credentials.',
     resourceLinks: 'Integration resources', answers: 'answers',
     topics: 'Explore by topic', jump: 'Jump to a topic',
@@ -18,7 +19,8 @@ export const apiFaqUi = {
   },
   fr: {
     home: 'Accueil', api: 'API de paiement', label: 'Questions API',
-    portal: 'Ouvrir le portail Business',
+    portal: 'Ouvrir le portail Business', docs: 'Consulter la documentation API',
+    docsTitle: 'Documentation API', docsBody: 'Guides d’intégration, exemples de code et référence API.',
     portalTitle: 'Portail Business', portalBody: 'Gérez votre activité, votre accès API et vos identifiants.',
     resourceLinks: 'Ressources d’intégration', answers: 'réponses',
     topics: 'Explorer par thème', jump: 'Aller à un thème',
