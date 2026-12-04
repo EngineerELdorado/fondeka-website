@@ -51,7 +51,7 @@ export default function MobileInstallBar() {
         };
     }, [pathname]);
 
-    if (platform === 'other' || !showBar || pathname === '/open' || pathname === '/docs/faq') {
+    if (platform === 'other' || !showBar || pathname === '/open' || pathname === '/docs/faq' || pathname === '/bill-payment-api') {
         return null;
     }
 

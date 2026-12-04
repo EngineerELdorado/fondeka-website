@@ -51,7 +51,7 @@ export default function Header(){
 
   const pathname = usePathname();
   const isApiFaq = pathname === '/docs/faq';
-  const hasLanguageLinks = isApiFaq || pathname === '/end-user-agreement';
+  const hasLanguageLinks = isApiFaq || pathname === '/end-user-agreement' || pathname === '/bill-payment-api';
   const router = useRouter();
   const sp = useSearchParams();
 

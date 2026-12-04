@@ -1,0 +1,20 @@
+import Link from 'next/link';
+
+export default function BillPaymentApiCallout({ lang = 'en', provider }) {
+  const isFrench = lang === 'fr';
+  const anchor = { socodee: 'socodee', virunga: 'virunga-energies', snel: 'snel-cash-power', 'canal-plus': 'canal-plus-congo' }[provider];
+
+  return (
+    <aside className="rounded-2xl border border-fondeka-green/20 bg-fondeka-light p-6 md:p-8">
+      <h2 className="text-2xl font-bold tracking-tight">{isFrench ? 'Intégrez le paiement de factures à votre application' : 'Add bill payments to your application'}</h2>
+      <p className="mt-3 leading-relaxed text-gray-700">
+        {isFrench
+          ? 'Découvrez l’API Fondeka pour SOCODEE, Virunga Energies, SNEL Cash Power, REGIDESO et CANAL+ en RDC, ainsi que CANAL+ Rwanda. Vérifiez les produits éligibles, les informations client et le suivi des paiements.'
+          : 'Explore the Fondeka API for SOCODEE, Virunga Energies, SNEL Cash Power, REGIDESO and CANAL+ in DR Congo, plus CANAL+ Rwanda. Review eligible products, customer details and payment tracking.'}
+      </p>
+      <Link href={`/bill-payment-api?lang=${isFrench ? 'fr' : 'en'}${anchor ? `#${anchor}` : ''}`} className="btn btn-primary mt-5">
+        {isFrench ? 'Découvrir l’API de paiement de factures' : 'Explore the utility bill payment API'}
+      </Link>
+    </aside>
+  );
+}

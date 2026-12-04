@@ -4,13 +4,14 @@ import { businessApiGuidesUrl } from './lib/business';
 import { paymentApiLanguage } from './lib/paymentApiContent';
 import { languagePreferenceCookie, preferredLanguage } from './lib/language';
 
-// Keep app links, API Q&A, and essential legal/support pages directly accessible.
+// Keep app links, business bill payments, API Q&A, and legal/support pages accessible.
 const directAccessRoutes = new Set([
     'open',
     'privacy',
     'end-user-agreement',
     'compliance',
     'support',
+    'bill-payment-api',
 ]);
 
 export function middleware(request) {

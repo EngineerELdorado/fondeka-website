@@ -27,6 +27,7 @@ export default function Footer(){
             <li><a href={`/paypal-congo?lang=${lang}`} className="hover:text-fondeka-green">PayPal Congo</a></li>
             <li><a href={`/commerce?lang=${lang}`} className="hover:text-fondeka-green">Commerce</a></li>
             <li><a href={`/business?lang=${lang}`} className="hover:text-fondeka-green">{t('section.businessTitle')}</a></li>
+            <li><a href={`/bill-payment-api?lang=${lang}`} className="hover:text-fondeka-green">{lang === 'fr' ? 'API de paiement de factures' : 'Utility Bill Payment API'}</a></li>
             <li><a href={`/docs/faq?lang=${lang}`} className="hover:text-fondeka-green">{lang === 'fr' ? 'FAQ API de paiement' : 'Payment API FAQ'}</a></li>
             <li><a href={businessAppUrl} className="hover:text-fondeka-green">{t('nav.business')}</a></li>
           </ul>
@@ -51,7 +52,7 @@ export default function Footer(){
           <p className="text-sm text-gray-600">
             info@fondeka.com<br/>+243 991 079 097
           </p>
-          {pathname === '/docs/faq' ? (
+          {pathname === '/docs/faq' || pathname === '/bill-payment-api' ? (
             <a href={businessAppUrl} className="btn btn-primary mt-6" data-api-portal-cta>{lang === 'fr' ? 'Ouvrir le portail Business' : 'Open the Business portal'}</a>
           ) : <DownloadAppButton className="mt-6" trackingId="footer-download-cta" />}
         </div>

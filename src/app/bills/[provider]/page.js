@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import DownloadAppButton from '@/components/DownloadAppButton';
+import BillPaymentApiCallout from '@/components/BillPaymentApiCallout';
 import {
   billPaymentProviderSlugs,
   getBillPaymentProvider,
@@ -189,18 +190,9 @@ export default function BillPaymentProviderPage({ params }) {
           </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-2xl font-extrabold tracking-tight text-fondeka-dark">
-            Popular {provider.displayName} searches
-          </h2>
-          <ul className="mt-5 flex flex-wrap gap-2 text-xs font-bold text-fondeka-dark">
-            {provider.searchPhrases.map((phrase) => (
-              <li key={phrase} className="rounded-full border border-fondeka-dark/10 bg-fondeka-light/35 px-3 py-1.5">
-                {phrase}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="mt-12">
+          <BillPaymentApiCallout provider={provider.slug} />
+        </div>
 
         <p className="mt-10 max-w-3xl text-xs text-gray-500">
           Fondeka is not presented as the utility or TV provider. Product names belong to their respective owners. Payment availability can vary by country, provider configuration, and product activation.

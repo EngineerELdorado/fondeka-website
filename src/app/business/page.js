@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
+import BillPaymentApiCallout from '@/components/BillPaymentApiCallout';
 import { businessAppUrl, businessApiGuidesUrl, businessApiDocsUrl } from '@/lib/business';
 import { paymentApiContent, paymentApiLanguage } from '@/lib/paymentApiContent';
 import { createMetadata, createServiceSchema, siteUrl } from '@/lib/seo';
@@ -63,6 +64,12 @@ export default function BusinessPage({ searchParams }) {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-pad max-w-4xl">
+          <BillPaymentApiCallout lang={lang} />
         </div>
       </section>
 

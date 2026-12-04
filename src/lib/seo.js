@@ -1,4 +1,5 @@
 import { paymentApiContent, paymentApiLanguage } from './paymentApiContent';
+import { billPaymentApiMetadata, billPaymentApiUpdated } from './billPaymentApiContent';
 
 export const siteUrl = 'https://www.fondeka.com';
 
@@ -320,6 +321,13 @@ export const serviceSeo = {
     ...paymentApiContent.en.metadata,
     locales: { fr: paymentApiContent.fr.metadata },
   },
+  billPaymentApi: {
+    path: '/bill-payment-api',
+    explicitLanguageQuery: true,
+    lastModified: billPaymentApiUpdated,
+    ...billPaymentApiMetadata.en,
+    locales: { fr: billPaymentApiMetadata.fr },
+  },
   apiFaq: {
     path: '/docs/faq',
     explicitLanguageQuery: true,
@@ -454,7 +462,14 @@ export function createServiceSchema(slug, language = 'en') {
         '@type': 'Audience', audienceType: item.title,
       })),
     } : {}),
-    areaServed: [
+    ...(slug === 'billPaymentApi' ? {
+      serviceType: lang === 'fr' ? 'API de paiement de factures d’électricité, d’eau et de télévision' : 'Electricity, water and TV bill payment API',
+      audience: { '@type': 'BusinessAudience', audienceType: lang === 'fr' ? 'Entreprises et plateformes' : 'Businesses and platforms' },
+    } : {}),
+    areaServed: slug === 'billPaymentApi' ? [
+      { '@type': 'Country', name: 'Democratic Republic of the Congo' },
+      { '@type': 'Country', name: 'Rwanda' },
+    ] : [
       { '@type': 'Country', name: 'Democratic Republic of the Congo' },
       { '@type': 'Place', name: 'Africa' },
     ],

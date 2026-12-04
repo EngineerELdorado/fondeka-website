@@ -4,10 +4,11 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ProductStatusBadge from '@/components/ProductStatusBadge';
 import DownloadAppButton from '@/components/DownloadAppButton';
+import BillPaymentApiCallout from '@/components/BillPaymentApiCallout';
 import { billPaymentProviders } from '@/lib/billPaymentProviders';
 
 export default function Page(){
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const sp = useSearchParams();
 
   const fallbackIcon = 'https://images.unsplash.com/photo-1554224155-3a589c0b1c60?q=80&w=1200';
@@ -305,6 +306,9 @@ export default function Page(){
             </ul>
           </div>
         </div>
+      </div>
+      <div className="container-pad mt-12">
+        <BillPaymentApiCallout lang={lang} />
       </div>
     </main>
   );
