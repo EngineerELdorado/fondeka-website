@@ -9,6 +9,48 @@ npm run dev
 ```
 This repo uses the App Router and `/src` directory. JS only (no TS).
 
+## Backend-controlled website maintenance
+
+The website reads the anonymous `GET /public/website-maintenance` endpoint on
+`https://api.fondeka.com` before serving pages. It follows active global rules
+in the existing backend mobile-maintenance policy: the master switch, rule
+enablement, schedule and priority apply. Mobile platform/version restrictions,
+account targeting and audience filters do not activate website maintenance.
+No separate website flag or admin switch is needed.
+
+Deploy the backend endpoint before the website. For another backend, set this
+server-only environment variable (never a browser URL parameter):
+
+```bash
+WEBSITE_MAINTENANCE_STATUS_URL=https://api.fondeka.com/public/website-maintenance
+```
+
+During maintenance, pages return a standalone English/French notice with HTTP
+503, `Retry-After: 60` and caching disabled, preserving the requested URL. The
+check runs before API-docs redirects, mobile store redirects and Android install
+handoffs. Crawlers receive the same temporary response as visitors. See
+[Google’s temporary closure guidance](https://developers.google.com/search/docs/crawling-indexing/pause-online-business).
+
+`/end-user-agreement`, `/privacy`, `/compliance` and `/support` remain accessible
+without checking the backend. The notice links to all four in the selected
+language. Static assets, robots, sitemap, app-association resources and the
+same-origin `/api/maintenance` status proxy remain available as infrastructure.
+Other pages, including `/open`, `/docs/faq` and `/bill-payment-api`, are gated.
+
+The server reads status without caching, with a two-second timeout. Unknown,
+invalid or unavailable status leaves a fresh request on the normal website;
+it never invents an enabled flag. Open marketing pages recheck every 30 seconds
+and on tab visibility, online and pageshow events. A confirmed maintenance page
+rechecks on the same schedule and reloads the original URL only on explicit
+`maintenanceRequired: false`; failed checks retain the notice. Legal/support
+pages do not poll. Backend text is rendered as escaped plain text, and the
+public status proxy returns only the three maintenance fields.
+
+Run `npm run test:maintenance` for policy, rendering, request-ordering and
+recovery checks. After `npm run build`, run
+`MAINTENANCE_INTEGRATION=1 npm run test:maintenance` to additionally start an
+isolated fake backend and production Next server and verify real HTTP behavior.
+
 ## Temporary mobile campaign redirect
 
 Enabled by default: phone visitors to marketing pages are immediately redirected

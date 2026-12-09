@@ -6,6 +6,7 @@ import GoogleTag from '../components/GoogleTag';
 import LinkedInInsightTag from '../components/LinkedInInsightTag';
 import MetaPixel from '../components/MetaPixel';
 import MobileInstallBar from '../components/MobileInstallBar';
+import MaintenanceWatcher from '../components/MaintenanceWatcher';
 import JsonLd from '../components/JsonLd';
 import { I18nProvider } from '../lib/i18n';
 import { organizationSchema, seoKeywords, siteUrl } from '../lib/seo';
@@ -59,6 +60,7 @@ export default function RootLayout({ children }) {
                 {/* I18nProvider uses useSearchParams(), so it must be inside Suspense. */}
                 <Suspense fallback={null}>
                     <I18nProvider>
+                        <MaintenanceWatcher />
                         <Header />
                         {children}
                         <Footer />

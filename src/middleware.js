@@ -3,6 +3,7 @@ import { appStoreUrl } from './lib/appStores';
 import { businessApiGuidesUrl } from './lib/business';
 import { paymentApiLanguage } from './lib/paymentApiContent';
 import { languagePreferenceCookie, preferredLanguage } from './lib/language';
+import { isMaintenancePublicPath, readWebsiteMaintenance, renderMaintenanceHtml } from './lib/websiteMaintenance';
 
 // Keep app links, business bill payments, API Q&A, and legal/support pages accessible.
 const directAccessRoutes = new Set([
@@ -14,9 +15,30 @@ const directAccessRoutes = new Set([
     'bill-payment-api',
 ]);
 
-export function middleware(request) {
+export async function middleware(request) {
     const isRead = ['GET', 'HEAD'].includes(request.method);
     const path = request.nextUrl.pathname.replace(/\/+$/, '');
+
+    // Legal/support pages never depend on the backend, even during an outage.
+    // Check before documentation and app-store redirects so they cannot bypass it.
+    if (!isMaintenancePublicPath(path)) {
+        const language = request.nextUrl.searchParams.has('lang')
+            ? paymentApiLanguage(request.nextUrl.searchParams.get('lang'))
+            : preferredLanguage(request.headers.get('accept-language'), request.cookies.get(languagePreferenceCookie)?.value);
+        const maintenance = await readWebsiteMaintenance(language);
+        if (maintenance?.maintenanceRequired) {
+            return new NextResponse(request.method === 'HEAD' ? null : renderMaintenanceHtml(language, maintenance, request.nextUrl.searchParams), {
+                status: 503,
+                headers: {
+                    'Content-Type': 'text/html; charset=utf-8',
+                    'Content-Language': language,
+                    'Cache-Control': 'private, no-store, max-age=0',
+                    'Retry-After': '60',
+                    'Vary': 'Accept-Language, Cookie',
+                },
+            });
+        }
+    }
 
     if (isRead && path === '/docs') {
         const destination = new URL(businessApiGuidesUrl);
@@ -50,6 +72,7 @@ export function middleware(request) {
     if (
         process.env.MOBILE_STORE_REDIRECT_ENABLED === 'false' ||
         !isRead ||
+        path === '/install/android' ||
         directAccessRoutes.has(request.nextUrl.pathname.split('/')[1])
     ) {
         return NextResponse.next();
@@ -78,5 +101,5 @@ export function middleware(request) {
 }
 
 export const config = {
-    matcher: ['/((?!api(?:/|$)|_next(?:/|$)|_vercel(?:/|$)|install/android(?:/|$)|apple-app-site-association(?:/|$)|.*\\.).*)'],
+    matcher: ['/((?!api(?:/|$)|_next(?:/|$)|_vercel(?:/|$)|apple-app-site-association(?:/|$)|.*\\.).*)'],
 };
