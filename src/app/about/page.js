@@ -16,7 +16,7 @@ function AboutEN() {
                 <p className="mt-2 text-gray-700 max-w-3xl">
                     We’re building a world-class payments infrastructure — designed in Africa, by Africans, for the world.
                     Our mission is to connect people and businesses to every way of moving money: Loans, Mobile Money, cards,
-                    bank transfers, cryptos, airtime, giftcards, etc.
+                    bank transfers, stablecoins, airtime, giftcards, etc.
                 </p>
 
                 <section className="mt-10">
@@ -26,7 +26,7 @@ function AboutEN() {
                         modern financial tools should be available to everyone. We began as a registered
                         microcredit/microfinance effort serving hundreds of customers with flexible, transparent credit and flexible repayment options.
                         As we grew, our focus expanded to a digital platform that unifies payments — from Mobile Money
-                        to bank cards to crypto and much more— in one reliable, compliant stack.
+                        to bank cards to stablecoins and much more— in one reliable, compliant stack.
                     </p>
                 </section>
 
@@ -48,7 +48,7 @@ function AboutEN() {
                             <ul className="mt-3 text-sm text-gray-700 space-y-2">
                                 <li>• Loans processing instantly</li>
                                 <li>• Virtual cards (VISA & MASTERCARD)</li>
-                                <li>• Crypto on/off-ramp and custody (compliant)</li>
+                                <li>• Stablecoin on/off-ramp and custody (compliant)</li>
                                 <li>• Link & QR payments (invoicing, crowdfunding)</li>
                                 <li>• Bill payments & airtime top-ups </li>
                                 <li>• eSIM for instant connectivity</li>
@@ -57,8 +57,8 @@ function AboutEN() {
                         <div className="card">
                             <h3 className="font-semibold">Collections & payouts</h3>
                             <ul className="mt-3 text-sm text-gray-700 space-y-2">
-                                <li>• Collect from Mobile Money, cards, bank transfer, and crypto</li>
-                                <li>• Payout to Mobile Money, bank, cards, e-wallets, cryptos</li>
+                                <li>• Collect from Mobile Money, cards, bank transfer, and stablecoins</li>
+                                <li>• Payout to Mobile Money, bank, cards, e-wallets, stablecoins</li>
                                 <li>• Payout any gift card to Cash(mobile money, card, bank</li>
                                 <li>• Spend even when your don't have money in your account</li>
                                 <li>• Clear realtime status & notification</li>
@@ -190,7 +190,7 @@ function AboutFR() {
                         comme une initiative de microcrédit/microfinance enregistrée, servant des centaines
                         de clients avec des prêts flexibles, transparents et des plans de remboursement adaptés.
                         En grandissant, notre mission s’est élargie vers la création d’une plateforme numérique
-                        unifiant les paiements. Du Mobile Money aux cartes bancaires jusqu’aux cryptos
+                        unifiant les paiements. Du Mobile Money aux cartes bancaires jusqu’aux stablecoins
                         dans un écosystème fiable et conforme.
                     </p>
                 </section>
@@ -223,7 +223,7 @@ function AboutFR() {
                         <div className="card">
                             <h3 className="font-semibold">Encaissements & décaissements</h3>
                             <ul className="mt-3 text-sm text-gray-700 space-y-2">
-                                <li>• Encaissez depuis Mobile Money, cartes, banque our cryptos</li>
+                                <li>• Encaissez depuis Mobile Money, cartes, virement ou stablecoins</li>
                                 <li>• Payez vers Mobile Money, comptes bancaires, cartes et portefeuilles</li>
                                 <li>• Convertissez toute carte cadeau en espèces </li>
                                 <li>• Dépensez même lorsque votre solde est insuffisant</li>

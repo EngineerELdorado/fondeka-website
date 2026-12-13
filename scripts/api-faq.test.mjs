@@ -49,7 +49,7 @@ for (const lang of ['en', 'fr']) {
   });
   test(`${lang}: search-focused answers retain eligibility and fee qualifications and link to primary guides`, () => {
     assert.ok(content.title.includes('Mobile Money'));
-    assert.ok(content.title.toLowerCase().includes('crypto'));
+    assert.ok(content.title.toLowerCase().includes('stablecoin'));
     assert.ok(content.intro[0].includes(lang === 'fr' ? 'RDC' : 'DR Congo'));
     const eligibility = JSON.stringify(question(3));
     assert.ok(eligibility.includes(lang === 'fr' ? 'vérifications' : 'verification'));

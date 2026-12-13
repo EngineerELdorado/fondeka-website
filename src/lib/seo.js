@@ -57,11 +57,11 @@ export const seoKeywords = [
   'gift cards Congo',
   'giftcards Congo',
   'digital gift cards Africa',
-  'crypto Mobile Money Africa',
-  'cryptos app Congo',
-  'crypto app DR Congo',
-  'buy crypto with Mobile Money',
-  'sell crypto to Mobile Money',
+  'stablecoins Mobile Money Africa',
+  'stablecoin app Congo',
+  'stablecoin app DR Congo',
+  'buy stablecoins with Mobile Money',
+  'sell stablecoins to Mobile Money',
   'PayPal Congo',
   'PayPal DR Congo',
   'PayPal RDC',
@@ -215,31 +215,29 @@ export const serviceSeo = {
     name: 'Payment Links, QR Payments and Invoices',
     title: 'Payment Links, QR Payments and Invoices in Africa | Fondeka',
     description:
-      'Create payment links, QR payments, invoices, and crowdfunding pages with Fondeka. Accept Mobile Money, cards, and crypto for businesses in Africa.',
+      'Create payment links, QR payments, invoices, and crowdfunding pages with Fondeka. Accept Mobile Money, cards, and stablecoins for businesses in Africa.',
     keywords: ['payment links Africa', 'QR payments Congo', 'invoice payments Africa', 'crowdfunding payments Congo'],
   },
   crypto: {
     path: '/crypto',
-    name: 'Crypto App',
-    title: 'Cryptos — Pending license | Fondeka',
+    name: 'Stablecoin App',
+    title: 'Stablecoins — Pending license | Fondeka',
     description:
-      'Fondeka Cryptos have been temporarily delisted for compliance and regulatory reasons. They will return once Fondeka meets all regulatory requirements of the Banque Centrale du Congo.',
+      'Fondeka’s stablecoin service has been temporarily delisted for compliance and regulatory reasons. It will return once Fondeka meets all regulatory requirements of the Banque Centrale du Congo.',
     keywords: [
-      'crypto app Congo',
-      'cryptos app Congo',
-      'crypto app Africa',
-      'buy crypto Congo',
-      'buy crypto Africa',
-      'buy Bitcoin Congo',
+      'stablecoin app Congo',
+      'stablecoin app Africa',
+      'buy stablecoins Congo',
+      'buy stablecoins Africa',
       'buy USDT Congo',
-      'sell crypto Congo',
-      'sell crypto to Mobile Money',
-      'crypto Mobile Money Congo',
-      'crypto Mobile Money Africa',
-      'Mobile Money crypto app',
-      'send crypto Africa',
-      'receive crypto Africa',
-      'swap crypto Africa',
+      'sell stablecoins Congo',
+      'sell stablecoins to Mobile Money',
+      'stablecoins Mobile Money Congo',
+      'stablecoins Mobile Money Africa',
+      'Mobile Money stablecoin app',
+      'send stablecoins Africa',
+      'receive stablecoins Africa',
+      'swap stablecoins Africa',
     ],
   },
   giftcards: {
@@ -331,14 +329,14 @@ export const serviceSeo = {
     lastModified: '2026-11-03',
     image: { url: '/illustrations/docs-developers.jpg', width: 1536, height: 1024 },
     name: 'Business API Q&A',
-    title: 'Mobile Money & Crypto Business API FAQ | Fondeka',
-    description: 'Business API answers for DR Congo and supported African markets: Mobile Money, crypto, fees, access for students and startups, Sandbox testing and Live payments.',
+    title: 'Business API FAQ: Mobile Money & Stablecoins | Fondeka',
+    description: 'Business API answers for DR Congo and supported African markets: Mobile Money, stablecoins, fees, access for students and startups, Sandbox testing and Live payments.',
     keywords: ['Fondeka API FAQ', 'Business API fees', 'Mobile Money API Sandbox', 'Business API for students', 'Business API without company documents'],
     locales: {
       fr: {
         name: 'Questions sur l’API Business',
-        title: 'FAQ API Business Mobile Money et crypto | Fondeka',
-        description: 'L’API Business Fondeka en RDC et en Afrique : Mobile Money, crypto, frais, accès sans documents d’entreprise, tests Sandbox et conditions Live.',
+        title: 'FAQ API Business Mobile Money et stablecoins | Fondeka',
+        description: 'L’API Business Fondeka en RDC et en Afrique : Mobile Money, stablecoins, frais, accès sans documents d’entreprise, tests Sandbox et conditions Live.',
         keywords: ['FAQ API Fondeka', 'frais API Business', 'Sandbox API Mobile Money', 'API Business étudiant', 'API Business sans documents d’entreprise'],
       },
     },
@@ -348,7 +346,7 @@ export const serviceSeo = {
     name: 'Collections',
     title: 'Collect Payments in Congo and Africa | Fondeka',
     description:
-      'Collect customer payments through Mobile Money, cards, bank transfers, crypto, payment links, and QR codes with Fondeka.',
+      'Collect customer payments through Mobile Money, cards, bank transfers, stablecoins, payment links, and QR codes with Fondeka.',
     keywords: ['collect payments Africa', 'Mobile Money collections Congo', 'payment collection API', 'merchant payments Congo'],
   },
   payout: {
@@ -356,7 +354,7 @@ export const serviceSeo = {
     name: 'Payouts',
     title: 'Payouts to Mobile Money, Banks and Cards in Africa | Fondeka',
     description:
-      'Send payouts to Mobile Money, banks, cards, wallets, and crypto rails with Fondeka business infrastructure for African markets.',
+      'Send payouts to Mobile Money, banks, cards, wallets, and stablecoin rails with Fondeka business infrastructure for African markets.',
     keywords: ['payouts Africa', 'Mobile Money payouts Congo', 'bulk payouts Africa', 'fintech payouts API'],
   },
   paypalCongo: {
@@ -393,7 +391,7 @@ export const serviceSeo = {
     name: 'Pricing',
     title: 'Fondeka Pricing for Fintech Services in Congo and Africa',
     description:
-      'Review Fondeka pricing for cards, Mobile Money, crypto, payment links, collections, payouts, and business API services.',
+      'Review Fondeka pricing for cards, Mobile Money, stablecoins, payment links, collections, payouts, and business API services.',
     keywords: ['fintech pricing Africa', 'Fondeka fees', 'Mobile Money fees Congo', 'Business API pricing Africa'],
   },
 };
@@ -486,29 +484,29 @@ export function createCryptoFaqSchema() {
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Can I buy crypto with Mobile Money in Congo?',
+        name: 'Can I buy stablecoins with Mobile Money in Congo?',
         acceptedAnswer: {
           '@type': 'Answer',
           text:
-            'Fondeka is built to connect crypto with supported local payment methods, including Mobile Money operators in DR Congo and other supported African markets.',
+            'Fondeka is built to connect stablecoins with supported local payment methods, including Mobile Money operators in DR Congo and other supported African markets.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Can I sell crypto and receive Mobile Money?',
+        name: 'Can I sell stablecoins and receive Mobile Money?',
         acceptedAnswer: {
           '@type': 'Answer',
           text:
-            'Where supported, Fondeka lets users sell crypto and move value back to available local methods such as Mobile Money or bank rails.',
+            'Where supported, Fondeka lets users sell stablecoins and move value back to available local methods such as Mobile Money or bank rails.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What crypto actions can I do with Fondeka?',
+        name: 'What can I do with stablecoins on Fondeka?',
         acceptedAnswer: {
           '@type': 'Answer',
           text:
-            'Fondeka supports a mobile crypto experience for buying, selling, holding, receiving, swapping, and sending crypto in supported markets.',
+            'Fondeka supports a mobile stablecoin experience for buying, selling, holding, receiving, swapping, and sending stablecoins in supported markets.',
         },
       },
     ],
@@ -679,7 +677,7 @@ export function createGiftCardsFaqSchema() {
         acceptedAnswer: {
           '@type': 'Answer',
           text:
-            'Where supported, Fondeka lets users sell eligible gift cards and receive value through available payment methods such as Mobile Money or crypto.',
+            'Where supported, Fondeka lets users sell eligible gift cards and receive value through available payment methods such as Mobile Money or stablecoins.',
         },
       },
       {
