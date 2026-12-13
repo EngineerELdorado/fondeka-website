@@ -24,7 +24,7 @@ export const metadata = {
     openGraph: {
         title: 'Fondeka | Digital Bank and Payment API for Congo and Africa',
         description:
-            'Digital banking, cards, savings and a payment API for small businesses, students and startups building with Mobile Money and crypto in supported African markets.',
+            'Virtual cards, bill payments, eSIM, airtime, gift cards and a payment API for small businesses, students and startups in supported African markets.',
         url: siteUrl,
         siteName: 'Fondeka',
         images: [
@@ -42,7 +42,7 @@ export const metadata = {
         card: 'summary_large_image',
         title: 'Fondeka | Digital Bank and Payment API for Congo and Africa',
         description:
-            'Digital banking, cards, savings and a payment API for small businesses, students and startups building with Mobile Money and crypto in supported African markets.',
+            'Virtual cards, bill payments, eSIM, airtime, gift cards and a payment API for small businesses, students and startups in supported African markets.',
         images: ['/og-image.jpg'],
     },
 };

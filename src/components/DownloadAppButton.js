@@ -207,7 +207,7 @@ export default function DownloadAppButton({
                         </p>
                         <p className="mt-1 text-xs text-gray-600">
                             {t('download.desktop.body') ||
-                                'Use the app for cards, bills, airtime, crypto, payments and more.'}
+                                'Use the app for cards, bills, eSIM, airtime, gift cards, and payments.'}
                         </p>
                     </div>
                     {/* Google Play */}

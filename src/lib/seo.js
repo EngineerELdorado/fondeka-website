@@ -11,9 +11,6 @@ export const seoKeywords = [
   'payment gateway alternative Africa',
   'API de paiement RDC',
   'API de paiement startup sans documents',
-  'neobank Congo',
-  'neobank DR Congo',
-  'neobank RDC',
   'digital bank Congo',
   'digital bank DR Congo',
   'digital bank Africa',
@@ -81,10 +78,10 @@ export const seoKeywords = [
 export const serviceSeo = {
   loans: {
     path: '/loans',
-    name: 'Instant Loans',
-    title: 'Instant Loans in Congo and Africa | Fondeka Neobank',
+    name: 'Loans',
+    title: 'Loans — Pending license | Fondeka Fintech',
     description:
-      'Apply for flexible digital loans with Fondeka, the neobank built in DR Congo for Africa. Borrow, track repayment, and repay with Mobile Money and supported payment methods.',
+      'Fondeka Loans have been temporarily delisted for compliance and regulatory reasons. They will return once Fondeka meets all regulatory requirements of the Banque Centrale du Congo.',
     keywords: ['instant loans Congo', 'digital loans Africa', 'microcredit Congo', 'Mobile Money loan repayment'],
   },
   cards: {
@@ -117,9 +114,9 @@ export const serviceSeo = {
   savings: {
     path: '/savings',
     name: 'Savings App',
-    title: 'Likelemba App, AVEC Savings App and Personal Savings App in Congo | Fondeka',
+    title: 'Savings — Pending license | Fondeka',
     description:
-      'Fondeka is a savings app for DR Congo and Africa with personal savings, open savings, locked savings, Likelemba rotating group savings, and AVEC savings groups.',
+      'Fondeka Savings have been temporarily delisted for compliance and regulatory reasons. They will return once Fondeka meets all regulatory requirements of the Banque Centrale du Congo.',
     keywords: [
       'Likelemba app',
       'Likelemba app Congo',
@@ -224,9 +221,9 @@ export const serviceSeo = {
   crypto: {
     path: '/crypto',
     name: 'Crypto App',
-    title: 'Crypto App in Congo and Africa: Buy, Sell, Swap with Mobile Money | Fondeka',
+    title: 'Cryptos — Pending license | Fondeka',
     description:
-      'Use Fondeka to buy, sell, receive, swap, send, and hold crypto in supported African markets. Connect crypto with local Mobile Money operators in DR Congo and across Africa.',
+      'Fondeka Cryptos have been temporarily delisted for compliance and regulatory reasons. They will return once Fondeka meets all regulatory requirements of the Banque Centrale du Congo.',
     keywords: [
       'crypto app Congo',
       'cryptos app Congo',
@@ -705,8 +702,8 @@ export const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/logo-icon.svg`,
   description:
-    'Fondeka is a digital bank and fintech platform built in DR Congo for Africa, offering payments, savings, cards, online stores, POS tools and a payment API for small businesses, students and startups.',
-  slogan: 'The digital bank and neobank for everyday financial services',
+    'Fondeka is a digital bank and fintech platform built in DR Congo for Africa, offering payments, cards, online stores, POS tools and a payment API for small businesses, students and startups.',
+  slogan: 'The digital bank and Fintech for everyday financial services',
   areaServed: [
     { '@type': 'Country', name: 'Democratic Republic of the Congo' },
     { '@type': 'Place', name: 'Africa' },

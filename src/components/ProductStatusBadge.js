@@ -2,8 +2,8 @@
 import { useI18n } from '@/lib/i18n';
 
 export default function ProductStatusBadge({ status }) {
-    if (!status) return null;
     const { t } = useI18n();
+    if (!status) return null;
 
     const normalizedStatus = status.trim().toLowerCase();
     const localizedStatus =
@@ -11,14 +11,16 @@ export default function ProductStatusBadge({ status }) {
             ? t('common.status.available')
             : normalizedStatus === 'coming soon'
                 ? t('common.status.comingSoon')
-                : status;
+                : normalizedStatus === 'pending license'
+                    ? t('common.status.pendingLicense')
+                    : status;
 
     const tone =
-        status === 'Available'
+        normalizedStatus === 'available'
             ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
             : 'bg-amber-100 text-amber-900 border-amber-200';
     const dotTone =
-        status === 'Available' ? 'text-emerald-700' : 'text-amber-700';
+        normalizedStatus === 'available' ? 'text-emerald-700' : 'text-amber-700';
 
     return (
         <span className={`badge border ${tone}`}>

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
 import ProductStatusBadge from '@/components/ProductStatusBadge';
 import { businessAppUrl } from '@/lib/business';
+import { products } from '@/lib/products';
 
 export default function ProductsRedirect() {
     const { t, lang } = useI18n();
@@ -23,13 +24,13 @@ export default function ProductsRedirect() {
                     Redirecting you to the products section…
                 </p>
                 <div className="mt-4 flex flex-col items-center gap-3 text-sm text-gray-700">
-                    <div className="flex flex-wrap items-center justify-center gap-2">
-                        <ProductStatusBadge status="Available" />
-                        <span>
-                            eSIM, Bill payments, Virtual cards, Gift cards, Airtimes, Savings, Payments, Loans, Crypto, Collect, Payout,{' '}
-                            <a href={businessAppUrl} className="text-fondeka-green underline">{t('nav.business')}</a>
-                        </span>
-                    </div>
+                    {['Available', 'Pending license'].map((status) => (
+                        <div key={status} className="flex flex-wrap items-center justify-center gap-2">
+                            <ProductStatusBadge status={status} />
+                            <span>{products.filter((product) => product.status === status).map((product) => t(product.titleKey)).join(', ')}</span>
+                        </div>
+                    ))}
+                    <a href={businessAppUrl} className="text-fondeka-green underline">{t('nav.business')}</a>
                 </div>
                 <a
                     href={`/?lang=${lang}#products`}

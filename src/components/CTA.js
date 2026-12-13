@@ -10,7 +10,7 @@ export default function CTA(){
         <div>
           <div className="badge bg-white/10 text-white">{t('download.section.kicker') || 'Download the app'}</div>
           <h2 className="h mt-4">{t('download.section.title') || 'Put Fondeka in their pocket, not just their browser'}</h2>
-          <p className="mt-3 text-white/80">{t('download.section.body') || 'Cards, bills, crypto, airtime, loans and payments convert better when the next step is install, not more scrolling.'}</p>
+          <p className="mt-3 text-white/80">{t('download.section.body') || 'Download Fondeka for virtual cards, bills, eSIM, airtime, gift cards, and payment links.'}</p>
           <div className="mt-6 grid sm:grid-cols-3 gap-3 text-sm">
             <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">{t('download.section.point1') || 'Open your account free'}</div>
             <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">{t('download.section.point2') || 'Best mobile experience'}</div>

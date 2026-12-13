@@ -1,4 +1,6 @@
 'use client';
+import PendingLicenseProductPage from '@/components/PendingLicenseProductPage';
+import { productStatus } from '@/lib/products';
 import { useI18n } from '../../lib/i18n';
 import { useSearchParams } from 'next/navigation';
 import ProductStatusBadge from '@/components/ProductStatusBadge';
@@ -10,6 +12,16 @@ export default function Page(){
 
   const fallbackIcon = 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1200';
   const icon = sp.get('icon') || fallbackIcon;
+
+  if (productStatus('loans') === 'Pending license') {
+    return (
+      <PendingLicenseProductPage
+        title={t('product.loans.title')}
+        body={t('product.loans.body')}
+        icon={icon}
+      />
+    );
+  }
   const loanSteps = [
     t('product.loans.how.steps.1'),
     t('product.loans.how.steps.2'),
@@ -36,7 +48,7 @@ export default function Page(){
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="h">{t('product.loans.title')}</h1>
-            <ProductStatusBadge status="Available" />
+            <ProductStatusBadge status={productStatus('loans')} />
           </div>
           <p className="mt-3 text-gray-700">{t('product.loans.body')}</p>
           <p className="mt-3 text-gray-700">{t('product.loans.summary')}</p>

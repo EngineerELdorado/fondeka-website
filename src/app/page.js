@@ -8,6 +8,7 @@ import { useI18n } from '@/lib/i18n';
 import { businessAppUrl } from '@/lib/business';
 import { supportedCountries } from '@/lib/supportedCountries';
 import HeroCorners from '@/components/HeroCorners';
+import { products } from '@/lib/products';
 import HeroOrbitIcons from "@/components/HeroOrbitIcons";
 
 export default function Home() {
@@ -141,87 +142,17 @@ export default function Home() {
                     </p>
 
                     <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
-                        {/* 1) Loans */}
-                        <FeatureCard
-                            title={t('product.loans.title')}
-                            text={t('product.loans.body')}
-                            icon="https://plus.unsplash.com/premium_photo-1672660509832-0c749dbd82eb?auto=format&fit=crop&q=80&w=1915"
-                            href={withIcon('/loans', 'https://plus.unsplash.com/premium_photo-1672660509832-0c749dbd82eb?auto=format&fit=crop&q=80&w=1915')}
-                            cta="Explore"
-                            badge="Available"
-                        />
-                        {/* 2) Cards */}
-                        <FeatureCard
-                            title={t('products.cards.title')}
-                            text={t('product.cards.body')}
-                            icon="https://plus.unsplash.com/premium_photo-1675276939507-97d222bb488d?auto=format&fit=crop&q=80&w=1915"
-                            href={withIcon('/cards', 'https://plus.unsplash.com/premium_photo-1675276939507-97d222bb488d?auto=format&fit=crop&q=80&w=1915')}
-                            cta="Explore"
-                            badge="Available"
-                        />
-                        {/* 3) Bill payments */}
-                        <FeatureCard
-                            title={t('product.bills.title')}
-                            text={t('product.bills.body')}
-                            icon="https://images.unsplash.com/photo-1692158962133-6c97ee651ab9?auto=format&fit=crop&q=80&w=1160"
-                            href={withIcon('/bills', 'https://images.unsplash.com/photo-1692158962133-6c97ee651ab9?auto=format&fit=crop&q=80&w=1160')}
-                            cta="Explore"
-                            badge="Available"
-                        />
-                        {/* 4) eSIM */}
-                        <FeatureCard
-                            title={t('products.esim.title')}
-                            text={t('product.esim.body')}
-                            icon="https://images.unsplash.com/photo-1718631919973-ca9f02f46534?auto=format&fit=crop&q=80&w=1740"
-                            href={withIcon('/esim', 'https://images.unsplash.com/photo-1718631919973-ca9f02f46534?auto=format&fit=crop&q=80&w=1740')}
-                            cta="Explore"
-                            badge="Available"
-                        />
-                        {/* 5) Crypto */}
-                        <FeatureCard
-                            title={t('products.crypto.title')}
-                            text={t('product.crypto.body')}
-                            icon="https://plus.unsplash.com/premium_photo-1676998623020-2640a850bdc0?auto=format&fit=crop&q=80&w=870"
-                            href={withIcon('/crypto', 'https://plus.unsplash.com/premium_photo-1676998623020-2640a850bdc0?auto=format&fit=crop&q=80&w=870')}
-                            cta="Explore"
-                            badge="Available"
-                        />
-                        {/* 6) Payments */}
-                        <FeatureCard
-                            title={t('products.payments.title')}
-                            text={t('product.payments.body')}
-                            icon="https://plus.unsplash.com/premium_photo-1740533182105-0d9446d2e10d?auto=format&fit=crop&q=80&w=1867"
-                            href={withIcon('/payments', 'https://plus.unsplash.com/premium_photo-1740533182105-0d9446d2e10d?auto=format&fit=crop&q=80&w=1867')}
-                            cta="Explore"
-                            badge="Available"
-                        />
-                        {/* 7) Giftcards */}
-                        <FeatureCard
-                            title={t('product.giftcards.title')}
-                            text={t('product.giftcards.body')}
-                            icon="https://plus.unsplash.com/premium_photo-1728398068094-d3d30740000f?auto=format&fit=crop&q=80&w=1895"
-                            href={withIcon('/giftcards', 'https://plus.unsplash.com/premium_photo-1728398068094-d3d30740000f?auto=format&fit=crop&q=80&w=1895')}
-                            cta="Explore"
-                            badge="Available"
-                        />
-                        {/* 8) Airtimes */}
-                        <FeatureCard
-                            title={t('products.airtimes.title')}
-                            text={t('product.airtimes.body')}
-                            icon="https://plus.unsplash.com/premium_photo-1718560022081-d7bc146c1e14?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                            href={withIcon('/airtimes', 'https://plus.unsplash.com/premium_photo-1718560022081-d7bc146c1e14?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')}
-                            cta="Explore"
-                            badge="Available"
-                        />
-                        {/* 9) Savings */}
-                        <FeatureCard
-                            title={t('products.savings.title')}
-                            text={t('products.savings.body')}
-                            icon="https://plus.unsplash.com/premium_photo-1676679689999-bee60ae55f1f?q=80&w=2532"
-                            href={withIcon('/savings', 'https://plus.unsplash.com/premium_photo-1676679689999-bee60ae55f1f?q=80&w=2532')}
-                            cta="Explore"
-                            badge="Available"
-                        />
+                        {products.map((product) => (
+                            <FeatureCard
+                                key={product.slug}
+                                title={t(product.titleKey)}
+                                text={t(product.bodyKey)}
+                                icon={product.icon}
+                                href={withIcon(`/${product.slug}`, product.icon)}
+                                cta={t('common.cta.explore')}
+                                badge={product.status}
+                            />
+                        ))}
                     </div>
                 </div>
             </section>
@@ -258,7 +189,7 @@ export default function Home() {
                     <div className="min-w-0">
                         <h2 className="h">{t('section.peopleGoingPlaces')}</h2>
                         <p className="mt-3 text-gray-700">
-                            Mobile Money, cards and crypto at the core of our products.
+                            {lang === 'fr' ? 'Mobile Money, cartes et paiements au cœur de nos produits.' : 'Mobile Money, cards and payments at the core of our products.'}
                         </p>
                         <ul className="mt-6 grid grid-cols-2 gap-3 text-sm">
                             <li className="card">Clear rates & instant</li>

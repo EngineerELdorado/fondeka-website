@@ -1,4 +1,6 @@
 'use client';
+import PendingLicenseProductPage from '@/components/PendingLicenseProductPage';
+import { productStatus } from '@/lib/products';
 import { useI18n } from '@/lib/i18n';
 import { useSearchParams } from 'next/navigation';
 import ProductStatusBadge from '@/components/ProductStatusBadge';
@@ -10,6 +12,16 @@ export default function Page(){
 
   const fallbackIcon = 'https://plus.unsplash.com/premium_photo-1676679689999-bee60ae55f1f?q=80&w=2532';
   const icon = sp.get('icon') || fallbackIcon;
+
+  if (productStatus('savings') === 'Pending license') {
+    return (
+      <PendingLicenseProductPage
+        title={t('product.savings.title')}
+        body={t('product.savings.body')}
+        icon={icon}
+      />
+    );
+  }
   const personalOpenedSteps = [
     t('product.savings.personal.opened.steps.1'),
     t('product.savings.personal.opened.steps.2'),
@@ -201,7 +213,7 @@ export default function Page(){
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="h">{t('product.savings.title')}</h1>
-            <ProductStatusBadge status="Available" />
+            <ProductStatusBadge status={productStatus('savings')} />
           </div>
 
           <p className="mt-3 text-gray-700">{t('product.savings.body')}</p>

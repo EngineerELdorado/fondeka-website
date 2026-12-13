@@ -1,4 +1,6 @@
 'use client';
+import PendingLicenseProductPage from '@/components/PendingLicenseProductPage';
+import { productStatus } from '@/lib/products';
 import { useI18n } from '../../lib/i18n';
 import { useSearchParams } from 'next/navigation';
 import ProductPageTemplate from '@/components/ProductPageTemplate';
@@ -9,6 +11,16 @@ export default function Page(){
 
   const fallbackIcon = 'https://images.unsplash.com/photo-1620310194681-1a1dfbec20b8?q=80&w=1200';
   const icon = sp.get('icon') || fallbackIcon;
+
+  if (productStatus('crypto') === 'Pending license') {
+    return (
+      <PendingLicenseProductPage
+        title={t('product.crypto.title')}
+        body={t('product.crypto.body')}
+        icon={icon}
+      />
+    );
+  }
   const actions = [
     {
       title: t('product.crypto.action.buy.title'),
@@ -58,7 +70,7 @@ export default function Page(){
         t={t}
         title={t('product.crypto.title')}
         body={t('product.crypto.body')}
-        status="Available"
+        status={productStatus('crypto')}
         icon={icon}
         accent="plum"
         mode="app"
