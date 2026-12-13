@@ -14,17 +14,17 @@ import { Suspense } from 'react';
 
 export const metadata = {
     metadataBase: new URL(siteUrl),
-    title: 'Fondeka | Digital Bank and Payment API for Congo and Africa',
+    title: 'Fondeka | Digital Bank and Business API for Congo and Africa',
     description:
-        'Fondeka combines digital banking with a payment API for small businesses, students and early-stage startups in DR Congo and supported African markets.',
+        'Fondeka combines digital banking with a Business API for small businesses, students and early-stage startups in DR Congo and supported African markets.',
     keywords: seoKeywords,
     alternates: {
         canonical: '/',
     },
     openGraph: {
-        title: 'Fondeka | Digital Bank and Payment API for Congo and Africa',
+        title: 'Fondeka | Digital Bank and Business API for Congo and Africa',
         description:
-            'Virtual cards, bill payments, eSIM, airtime, gift cards and a payment API for small businesses, students and startups in supported African markets.',
+            'Virtual cards, bill payments, eSIM, airtime, gift cards and a Business API for small businesses, students and startups in supported African markets.',
         url: siteUrl,
         siteName: 'Fondeka',
         images: [
@@ -40,9 +40,9 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Fondeka | Digital Bank and Payment API for Congo and Africa',
+        title: 'Fondeka | Digital Bank and Business API for Congo and Africa',
         description:
-            'Virtual cards, bill payments, eSIM, airtime, gift cards and a payment API for small businesses, students and startups in supported African markets.',
+            'Virtual cards, bill payments, eSIM, airtime, gift cards and a Business API for small businesses, students and startups in supported African markets.',
         images: ['/og-image.jpg'],
     },
 };

@@ -5,12 +5,12 @@ export const siteUrl = 'https://www.fondeka.com';
 
 export const seoKeywords = [
   'Fondeka',
-  'payment API for small businesses',
-  'payment API for startups',
-  'payment API for students',
+  'Business API for small businesses',
+  'Business API for startups',
+  'Business API for students',
   'payment gateway alternative Africa',
-  'API de paiement RDC',
-  'API de paiement startup sans documents',
+  'API Business RDC',
+  'API Business startup sans documents',
   'digital bank Congo',
   'digital bank DR Congo',
   'digital bank Africa',
@@ -330,16 +330,16 @@ export const serviceSeo = {
     explicitLanguageQuery: true,
     lastModified: '2026-11-03',
     image: { url: '/illustrations/docs-developers.jpg', width: 1536, height: 1024 },
-    name: 'Payment API Q&A',
-    title: 'Mobile Money & Crypto Payment API FAQ | Fondeka',
-    description: 'Payment API answers for DR Congo and supported African markets: Mobile Money, crypto, fees, access for students and startups, Sandbox testing and Live payments.',
-    keywords: ['Fondeka API FAQ', 'payment API fees', 'Mobile Money API Sandbox', 'payment API for students', 'payment API without company documents'],
+    name: 'Business API Q&A',
+    title: 'Mobile Money & Crypto Business API FAQ | Fondeka',
+    description: 'Business API answers for DR Congo and supported African markets: Mobile Money, crypto, fees, access for students and startups, Sandbox testing and Live payments.',
+    keywords: ['Fondeka API FAQ', 'Business API fees', 'Mobile Money API Sandbox', 'Business API for students', 'Business API without company documents'],
     locales: {
       fr: {
-        name: 'Questions sur l’API de paiement',
-        title: 'FAQ API paiement Mobile Money et crypto | Fondeka',
-        description: 'L’API de paiement Fondeka en RDC et en Afrique : Mobile Money, crypto, frais, accès sans documents d’entreprise, tests Sandbox et conditions Live.',
-        keywords: ['FAQ API Fondeka', 'frais API de paiement', 'Sandbox API Mobile Money', 'API de paiement étudiant', 'API de paiement sans documents d’entreprise'],
+        name: 'Questions sur l’API Business',
+        title: 'FAQ API Business Mobile Money et crypto | Fondeka',
+        description: 'L’API Business Fondeka en RDC et en Afrique : Mobile Money, crypto, frais, accès sans documents d’entreprise, tests Sandbox et conditions Live.',
+        keywords: ['FAQ API Fondeka', 'frais API Business', 'Sandbox API Mobile Money', 'API Business étudiant', 'API Business sans documents d’entreprise'],
       },
     },
   },
@@ -394,7 +394,7 @@ export const serviceSeo = {
     title: 'Fondeka Pricing for Fintech Services in Congo and Africa',
     description:
       'Review Fondeka pricing for cards, Mobile Money, crypto, payment links, collections, payouts, and business API services.',
-    keywords: ['fintech pricing Africa', 'Fondeka fees', 'Mobile Money fees Congo', 'payment API pricing Africa'],
+    keywords: ['fintech pricing Africa', 'Fondeka fees', 'Mobile Money fees Congo', 'Business API pricing Africa'],
   },
 };
 
@@ -454,13 +454,13 @@ export function createServiceSchema(slug, language = 'en') {
     url,
     description: page.description,
     ...(slug === 'business' ? {
-      serviceType: lang === 'fr' ? 'API REST de paiement' : 'REST Payment API',
+      serviceType: lang === 'fr' ? 'API Business REST' : 'REST Business API',
       audience: paymentApiContent[lang].audiences.map((item) => ({
         '@type': 'Audience', audienceType: item.title,
       })),
     } : {}),
     ...(slug === 'billPaymentApi' ? {
-      serviceType: lang === 'fr' ? 'API de paiement de factures d’électricité, d’eau et de télévision' : 'Electricity, water and TV bill payment API',
+      serviceType: lang === 'fr' ? 'API Business pour le paiement de factures d’électricité, d’eau et de télévision' : 'Business API for electricity, water and TV bill payments',
       audience: { '@type': 'BusinessAudience', audienceType: lang === 'fr' ? 'Entreprises et plateformes' : 'Businesses and platforms' },
     } : {}),
     areaServed: slug === 'billPaymentApi' ? [
@@ -702,7 +702,7 @@ export const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/logo-icon.svg`,
   description:
-    'Fondeka is a digital bank and fintech platform built in DR Congo for Africa, offering payments, cards, online stores, POS tools and a payment API for small businesses, students and startups.',
+    'Fondeka is a digital bank and fintech platform built in DR Congo for Africa, offering payments, cards, online stores, POS tools and a Business API for small businesses, students and startups.',
   slogan: 'The digital bank and Fintech for everyday financial services',
   areaServed: [
     { '@type': 'Country', name: 'Democratic Republic of the Congo' },

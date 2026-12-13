@@ -1,4 +1,4 @@
-# FAQ API de paiement Fondeka : Mobile Money, crypto et frais
+# FAQ API Business Fondeka : Mobile Money, crypto et frais
 
 Comprenez l’intégration des paiements Mobile Money et crypto avec Fondeka en RDC et dans les pays africains pris en charge : frais, conditions d’accès et tests en Sandbox.
 
@@ -18,11 +18,11 @@ Ce guide explique les fonctionnalités, l’accès payant, les frais, les pays c
 | Puis-je tester sans argent réel ? | Oui. La Sandbox utilise des identifiants distincts, des soldes virtuels et des paiements simulés. |
 | Que se passe-t-il lorsque mon entreprise grandit ? | Fondeka suit l’activité et les volumes. Lorsqu’une intégration directe devient plus adaptée, nous vous conseillons et recommandons votre entreprise à un agrégateur pour aider à établir la confiance. |
 
-## API de paiement pour étudiants, freelances et startups
+## API Business pour étudiants, freelances et startups
 
-### 1. Qu’est-ce que l’API de paiement Fondeka ?
+### 1. Qu’est-ce que l’API Business Fondeka ?
 
-L’API de paiement Fondeka est une API REST pour encaisser les paiements des clients et envoyer les paiements sortants Mobile Money et crypto pris en charge depuis votre site ou application.
+L’API Business Fondeka est une API REST pour encaisser les paiements des clients et envoyer les paiements sortants Mobile Money et crypto pris en charge depuis votre site ou application.
 
 Par exemple, un client commande sur votre site. Votre serveur demande à Fondeka d’encaisser le paiement avec un moyen compatible. Fondeka traite la demande et informe votre serveur lorsque le résultat est connu. Votre application peut alors mettre à jour la commande.
 
@@ -39,13 +39,13 @@ Nous l’avons conçue en particulier pour :
 
 Les équipes établies peuvent aussi évaluer si le service répond à leurs besoins. Notre objectif principal est de faciliter les premières intégrations de paiement.
 
-### 3. Les étudiants et freelances peuvent-ils utiliser une API de paiement sans documents d’entreprise ?
+### 3. Les étudiants et freelances peuvent-ils utiliser une API Business sans documents d’entreprise ?
 
 Oui. Les étudiants, freelances et jeunes startups peuvent commencer leur intégration de paiement avec Fondeka pendant la préparation de leurs documents d’entreprise. Fondeka simplifie la connexion aux routes prises en charge pendant le développement de l’activité.
 
 Il vous faut néanmoins un compte Fondeka éligible et les vérifications adaptées à votre situation. L’identité, les restrictions du compte et les règles de paiement restent applicables, notamment pour les paiements sortants réels. Commencer sans documents d’entreprise ne signifie pas utiliser le service anonymement.
 
-[Consulter les conditions d’accès à l’API de paiement](/business?lang=fr).
+[Consulter les conditions d’accès à l’API Business](/business?lang=fr).
 
 ### 4. Qu’est-ce qu’un agrégateur de paiement ?
 
@@ -88,7 +88,7 @@ Selon l’offre affichée pour votre compte, l’API peut être incluse dans un 
 
 Cette API couvre les encaissements et paiements sortants Mobile Money et crypto pris en charge. Les cartes et autres produits de l’application ont leurs propres règles et interfaces.
 
-La présence d’une fonction dans l’application ou d’un nom dans une liste technique ne garantit pas sa disponibilité dans l’API de paiement. Consultez le catalogue et les guides actuels.
+La présence d’une fonction dans l’application ou d’un nom dans une liste technique ne garantit pas sa disponibilité dans l’API Business. Consultez le catalogue et les guides actuels.
 
 ### 10. Faut-il savoir programmer ?
 
@@ -98,7 +98,7 @@ Pour un encaissement avec une interface prête à l’emploi, explorez les liens
 
 ## Couverture Mobile Money : pays, devises et opérateurs
 
-### 11. Dans quels pays et devises l’API de paiement Fondeka est-elle disponible ?
+### 11. Dans quels pays et devises l’API Business Fondeka est-elle disponible ?
 
 La couverture comprend la RDC (CDF et USD sur les routes compatibles), le Congo-Brazzaville, la Côte d’Ivoire et les autres marchés africains du tableau ci-dessous. La disponibilité dépend des routes activées pour votre compte.
 
@@ -171,7 +171,7 @@ Si votre projet dépend d’un pays, opérateur, actif, réseau ou d’une devis
 
 ## Accès API, activation et prix des Business Tools
 
-### 20. Pourquoi l’accès à l’API de paiement Fondeka est-il payant ?
+### 20. Pourquoi l’accès à l’API Business Fondeka est-il payant ?
 
 L’accès est payant parce que Fondeka simplifie le travail et les difficultés d’intégration avec les agrégateurs. C’est particulièrement utile aux étudiants, indépendants, petites entreprises et startups dont les documents sont encore en préparation.
 
@@ -186,7 +186,7 @@ Ces frais correspondent à deux services distincts :
 
 Payer l’accès ne rend pas le traitement des paiements gratuit. Ce paiement n’est ni un dépôt dans votre portefeuille ni un solde à envoyer à vos clients.
 
-### 22. Combien coûte l’accès à l’API de paiement Fondeka ?
+### 22. Combien coûte l’accès à l’API Business Fondeka ?
 
 Le prix de l’accès dépend de l’offre API ou Business Tools actuelle de votre compte. Le portail Business affiche le montant, la devise et la durée de facturation avant le paiement.
 
@@ -278,7 +278,7 @@ Non. L’accès ne supprime ni les limites, ni les exigences de solde, ni les r�
 
 Votre projet doit correspondre aux parcours pris en charge. Si vous prévoyez de gros volumes ou une activité spécialisée, parlez-en à Fondeka avant de vous appuyer sur une configuration opérationnelle particulière.
 
-## Frais de l’API de paiement et exemples
+## Frais de l’API Business et exemples
 
 ### 35. Quels sont les frais API pour les paiements Mobile Money et crypto ?
 
@@ -385,11 +385,11 @@ Consultez les tarifs actuels pour chaque nouvelle opération. Un paiement API ac
 
 Un statut d’échec ne prouve pas que les fonds ou frais ont été restitués. Le remboursement dépend de l’opération et de la politique applicable. Vérifiez le portefeuille et contactez le support en cas de doute. N’envoyez pas automatiquement un paiement compensatoire.
 
-## Sandbox et Live : tester l’API de paiement
+## Sandbox et Live : tester l’API Business
 
-### 48. Qu’est-ce qu’une Sandbox API de paiement et utilise-t-elle de l’argent réel ?
+### 48. Qu’est-ce qu’une Sandbox API Business et utilise-t-elle de l’argent réel ?
 
-**La Sandbox Fondeka est l’environnement de test de l’API de paiement.** Elle utilise des soldes virtuels et des résultats simulés sans déplacer d’argent réel.
+**La Sandbox Fondeka est l’environnement de test de l’API Business.** Elle utilise des soldes virtuels et des résultats simulés sans déplacer d’argent réel.
 
 Vous pouvez tester les soumissions, statuts, webhooks signés, échecs et effets sur les portefeuilles virtuels. La Sandbox ne contacte pas les fournisseurs réels et ne déplace pas d’argent réel. Commencez ici avant d’utiliser les fonds de vos clients.
 
@@ -489,7 +489,7 @@ Il vous faut un compte Fondeka éligible, l’accès à l’API, votre identité
 
 Prévoyez aussi une destination webhook HTTPS publique avant de compter sur les notifications automatiques. Vous pouvez préparer votre site et serveur pendant la configuration du compte. Vérifiez la route visée avant de la promettre à vos clients.
 
-### 62. Comment intégrer l’API de paiement Fondeka à mon site ou application ?
+### 62. Comment intégrer l’API Business Fondeka à mon site ou application ?
 
 1. Créez un compte par le parcours Fondeka pris en charge ou utilisez votre compte existant.
 2. Connectez-vous au [portail Business](https://web.fondeka.com).
@@ -701,7 +701,7 @@ Les minimums, maximums, vérifications et conditions de solde varient aussi selo
 
 ### 93. Que signifient les statuts ACCEPTED, PROCESSING, COMPLETED et FAILED ?
 
-L’API de paiement Fondeka utilise quatre statuts pour les opérations Mobile Money et crypto :
+L’API Business Fondeka utilise quatre statuts pour les opérations Mobile Money et crypto :
 
 | Statut | Signification | Action de votre application |
 | --- | --- | --- |
@@ -894,7 +894,7 @@ Fondeka aide les étudiants, freelances, petites entreprises et startups à int�
 
 Vous payez l’accès API ou le pack, puis les frais applicables aux opérations utilisées. Le modèle moyen regroupe **environ 3 % de frais agrégateur et 2 % de frais Fondeka en un seul frais d’environ 5 % par opération** ; les tarifs réels sont visibles après activation. Testez avec de l’argent virtuel en Sandbox, confirmez séparément le Live et intégrez la sécurité et les confirmations. Avec votre croissance, Fondeka peut vous guider et vous recommander pour une intégration directe avec un agrégateur.
 
-## Glossaire API de paiement et documentation développeur
+## Glossaire API Business et documentation développeur
 
 | Terme | Explication simple |
 | --- | --- |

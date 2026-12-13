@@ -1,6 +1,6 @@
 export const apiFaqUi = {
   en: {
-    home: 'Home', api: 'Payment API', label: 'API Q&A',
+    home: 'Home', api: 'Business API', label: 'API Q&A',
     portal: 'Open the Business Portal', docs: 'Open API Docs',
     docsTitle: 'API Docs', docsBody: 'Integration guides, code examples and the API reference.',
     portalTitle: 'Business Portal', portalBody: 'Manage your business, API access and credentials.',
@@ -18,7 +18,7 @@ export const apiFaqUi = {
     noScript: 'All answers are available below. Search needs JavaScript.',
   },
   fr: {
-    home: 'Accueil', api: 'API de paiement', label: 'Questions API',
+    home: 'Accueil', api: 'API Business', label: 'Questions API',
     portal: 'Ouvrir le portail Business', docs: 'Consulter la documentation API',
     docsTitle: 'Documentation API', docsBody: 'Guides d’intégration, exemples de code et référence API.',
     portalTitle: 'Portail Business', portalBody: 'Gérez votre activité, votre accès API et vos identifiants.',

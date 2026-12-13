@@ -94,7 +94,7 @@ The approved text is stored in `src/content/terms-of-use.fr.json` and
 Republic of the Congo governing law in both versions. Article 23 sets the
 effective date by publication or availability; no calendar date is added.
 
-## Payment API search pages
+## Business API search pages
 
 `/business` has English and French versions with canonical URLs, metadata,
 language alternates and sitemap entries. The Business page describes access for
@@ -109,13 +109,13 @@ the FAQ at `/docs/faq`.
 
 After deployment, inspect both languages in Search Console and request indexing
 of the updated canonical URLs. Track impressions, clicks and qualified API
-sign-ups for the intended searches, including payment APIs for startups,
-individuals and students, payment gateway alternatives, API de paiement sans
-société, and API de paiement pour startups sans documents. Use actual query data
+sign-ups for the intended searches, including Business APIs for startups,
+individuals and students, payment gateway alternatives, API Business sans
+société, and API Business pour startups sans documents. Use actual query data
 to choose further guides or customer examples. These changes do not guarantee
 rankings, and meta keywords alone do not establish search visibility.
 
-## Bilingual Payment API Q&A
+## Bilingual Business API Q&A
 
 `/docs/faq` detects the browser's preferred supported language before rendering:
 French visitors land on `/docs/faq?lang=fr`; English and unsupported languages
@@ -170,10 +170,10 @@ Verify both languages, mobile access, tables, search, question links and resourc
 in the browser. The review date describes the supplied content; it is not an
 announcement that new Live payments are enabled.
 
-## Payment API search visibility
+## Business API search visibility
 
 The English and French FAQ titles, summaries and selected questions describe
-Mobile Money and crypto payment APIs, fees, Sandbox testing, account eligibility
+Mobile Money and crypto Business APIs, fees, Sandbox testing, account eligibility
 and DR Congo / RDC coverage in natural language. Keep identity checks, variable
 route fees and Live-readiness conditions beside the corresponding answers.
 Contextual links lead to the matching published integration guide. Preserve the

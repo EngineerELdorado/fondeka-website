@@ -1,4 +1,4 @@
-# Fondeka Payment API FAQ: Mobile Money, crypto and fees
+# Fondeka Business API FAQ: Mobile Money, crypto and fees
 
 Learn how to integrate Mobile Money and crypto payments with Fondeka in DR Congo and supported African markets, including fees, eligibility and Sandbox testing.
 
@@ -20,26 +20,26 @@ This guide explains what you get, why access is paid, how transaction fees work,
 
 ## Contents
 
-- [Payment API for students, freelancers and startups](#payment-api-for-students-freelancers-and-startups)
+- [Business API for students, freelancers and startups](#business-api-for-students-freelancers-and-startups)
 - [Mobile Money API coverage: countries, currencies and operators](#mobile-money-api-coverage-countries-currencies-and-operators)
 - [API access, activation and Business Tools pricing](#api-access-activation-and-business-tools-pricing)
-- [Payment API transaction fees and examples](#payment-api-transaction-fees-and-examples)
-- [Sandbox vs Live: testing the payment API](#sandbox-vs-live-testing-the-payment-api)
+- [Business API transaction fees and examples](#business-api-transaction-fees-and-examples)
+- [Sandbox vs Live: testing the Business API](#sandbox-vs-live-testing-the-business-api)
 - [Getting started: API keys, Business ID and credentials](#getting-started-api-keys-business-id-and-credentials)
 - [Mobile Money and crypto collections](#mobile-money-and-crypto-collections)
 - [Mobile Money and crypto payouts](#mobile-money-and-crypto-payouts)
 - [API wallets, currencies and settlement](#api-wallets-currencies-and-settlement)
 - [Payment statuses, webhooks and idempotent retries](#payment-statuses-webhooks-and-idempotent-retries)
-- [Payment API security and identity verification](#payment-api-security-and-identity-verification)
+- [Business API security and identity verification](#business-api-security-and-identity-verification)
 - [Growing your business and direct aggregator integration](#growing-your-business-and-direct-aggregator-integration)
-- [Payment API troubleshooting and support](#payment-api-troubleshooting-and-support)
-- [Payment API glossary and developer documentation](#payment-api-glossary-and-developer-documentation)
+- [Business API troubleshooting and support](#business-api-troubleshooting-and-support)
+- [Business API glossary and developer documentation](#business-api-glossary-and-developer-documentation)
 
-## Payment API for students, freelancers and startups
+## Business API for students, freelancers and startups
 
-### 1. What is the Fondeka Payment API?
+### 1. What is the Fondeka Business API?
 
-The Fondeka Payment API is a REST API for collecting customer payments and sending supported Mobile Money and crypto payouts from your own website or application.
+The Fondeka Business API is a REST API for collecting customer payments and sending supported Mobile Money and crypto payouts from your own website or application.
 
 For example, a customer places an order on your website. Your server asks Fondeka to collect the payment using a supported method. Fondeka processes the request and sends your server an update when the result is known. Your application can then update the order.
 
@@ -56,13 +56,13 @@ We built it especially for:
 
 Established teams can also assess whether the service fits their needs. Our main purpose is to make payment integration more accessible at an early stage.
 
-### 3. Can students and freelancers use a payment API without company documents?
+### 3. Can students and freelancers use a Business API without company documents?
 
 Yes. Students, freelancers and early-stage startups can start integrating payments through Fondeka while their company documents are still in preparation. Fondeka simplifies the connection to supported payment routes while the business develops.
 
 You still need an eligible Fondeka account and must complete the checks required for your situation. Identity verification, account restrictions and payment rules remain applicable, especially for real payouts. Starting without company paperwork does not mean using the service anonymously.
 
-[Read the payment API eligibility overview](/business?lang=en).
+[Read the Business API eligibility overview](/business?lang=en).
 
 ### 4. What is a payment aggregator?
 
@@ -105,7 +105,7 @@ Depending on the offer shown to your account, API access may be included in a Bu
 
 The API described here is focused on supported Mobile Money and crypto collections and payouts. The app may offer other products, such as cards or other financial services, with their own rules and interfaces.
 
-A feature appearing in the app, or a method name appearing in a technical list, does not automatically mean that it is available through this payment API. Use the current API catalog and guides for your integration.
+A feature appearing in the app, or a method name appearing in a technical list, does not automatically mean that it is available through this Business API. Use the current API catalog and guides for your integration.
 
 ### 10. Do I need to know how to code?
 
@@ -115,7 +115,7 @@ If you simply want a ready-to-use way to collect payments, explore Fondeka's Pay
 
 ## Mobile Money API coverage: countries, currencies and operators
 
-### 11. Which African countries and currencies does the Fondeka Payment API support?
+### 11. Which African countries and currencies does the Fondeka Business API support?
 
 Coverage includes DR Congo (CDF and USD on supported routes), Congo-Brazzaville, Côte d’Ivoire and the other African markets in the table below. Availability follows the payment routes enabled for your account.
 
@@ -188,7 +188,7 @@ If your project needs a country, operator, currency or crypto network that is no
 
 ## API access, activation and Business Tools pricing
 
-### 20. Why is Fondeka Payment API access paid?
+### 20. Why is Fondeka Business API access paid?
 
 We charge for access because we simplify the work and complications involved in integrating with payment aggregators. This is particularly useful when you are still a student, working independently, running a small business or preparing your startup's administrative documents.
 
@@ -203,7 +203,7 @@ They pay for different things:
 
 Paying for access does not make payment processing free. It also does not turn the access charge into a wallet deposit or a balance you can send to customers.
 
-### 22. How much does Fondeka Payment API access cost?
+### 22. How much does Fondeka Business API access cost?
 
 API access prices depend on the current API or Business Tools offer for your account. The Business portal shows the amount, currency and billing term before payment.
 
@@ -263,7 +263,7 @@ Sandbox has its own virtual funding tools for testing. Virtual funds cannot be w
 
 Use the payment methods returned on your activation screen. Depending on availability, these can include a Fondeka balance, Mobile Money, crypto or bank-transfer instructions.
 
-Review the access amount, payment-processing fees and final total before confirming. Follow the exact instructions for the selected method. The methods used to purchase access are separate from the methods your own application can use through the payment API.
+Review the access amount, payment-processing fees and final total before confirming. Follow the exact instructions for the selected method. The methods used to purchase access are separate from the methods your own application can use through the Business API.
 
 ### 30. What should I do if I paid but access is still locked?
 
@@ -295,7 +295,7 @@ No. Access does not remove transaction limits, available-balance requirements, o
 
 Your project must fit the supported payment flows. If you expect substantial volumes or have a specialized activity, discuss it with Fondeka before relying on a particular operational setup.
 
-## Payment API transaction fees and examples
+## Business API transaction fees and examples
 
 ### 35. What are the Mobile Money and crypto API transaction fees?
 
@@ -404,11 +404,11 @@ Review current pricing for each new operation. An accepted API payment retains i
 
 A failure status alone does not establish that money or fees have been returned. Refund handling depends on the operation and applicable policy. Check the relevant wallet records and contact support if the result is unclear. Do not automatically send another payout to compensate for a failed or unresolved one.
 
-## Sandbox vs Live: testing the payment API
+## Sandbox vs Live: testing the Business API
 
-### 48. What is a payment API Sandbox, and does it use real money?
+### 48. What is a Business API Sandbox, and does it use real money?
 
-**Fondeka Sandbox is the Payment API’s testing environment.** It uses virtual balances and simulated payment outcomes without moving real money.
+**Fondeka Sandbox is the Business API’s testing environment.** It uses virtual balances and simulated payment outcomes without moving real money.
 
 You can test submitting payments, following their status, receiving signed webhooks, handling failures and checking virtual wallet effects. Sandbox does not call the real payment providers or move real money. It is where you should build confidence in your integration before using customer funds.
 
@@ -508,7 +508,7 @@ You need an eligible Fondeka account, access to the API tool, your Business iden
 
 You also need a public HTTPS webhook destination before relying on automatic payment notifications. You can prepare your website and server while completing account setup. Review the supported route you intend to use before promising it to customers.
 
-### 62. How do I integrate the Fondeka Payment API with my website or app?
+### 62. How do I integrate the Fondeka Business API with my website or app?
 
 1. Create your Fondeka account through the supported account-registration flow, or use your existing account.
 2. Sign in to the [Business portal](https://web.fondeka.com).
@@ -722,7 +722,7 @@ Minimums, maximums, verification requirements and available-balance rules also d
 
 ### 93. What do ACCEPTED, PROCESSING, COMPLETED and FAILED mean?
 
-The Fondeka Payment API returns four statuses for Mobile Money and crypto payments:
+The Fondeka Business API returns four statuses for Mobile Money and crypto payments:
 
 | Status       | Meaning                                                                                           | What your app should do                                                       |
 | ------------ | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -781,7 +781,7 @@ Keep the original idempotency key, request information and any Fondeka reference
 
 Do not automatically generate a new key and start another collection or payout. A network timeout says that your application did not obtain an answer; it does not establish that no payment was accepted. Investigate long-running payments with support while keeping their references intact.
 
-## Payment API security and identity verification
+## Business API security and identity verification
 
 ### 101. Does serving businesses without company documents mean there are no checks?
 
@@ -839,7 +839,7 @@ There is no single public threshold in this FAQ that applies to every business, 
 
 Maintain clear business information, progress on your administrative documents, reliable payment records and a technical team able to manage the next integration. If you move to a direct provider, plan the transition so existing Fondeka payments, balances and webhook obligations can be reconciled correctly.
 
-## Payment API troubleshooting and support
+## Business API troubleshooting and support
 
 ### 110. Why do I see “access required” after signing in?
 
@@ -915,7 +915,7 @@ Fondeka helps students, freelancers, small businesses and startups connect suppo
 
 You pay for API or bundle access, then pay the applicable fees for the operations you use. The average fee model combines approximately **3% aggregator fees and 2% Fondeka fees into one approximately 5% charge per operation**, with actual operator-specific pricing available after access. Test with virtual money in Sandbox, confirm Live readiness separately, and keep payment confirmation and security built into your application. As your business grows, Fondeka can guide and recommend you toward direct aggregator integration.
 
-## Payment API glossary and developer documentation
+## Business API glossary and developer documentation
 
 | Term              | Simple meaning                                                                                         |
 | ----------------- | ------------------------------------------------------------------------------------------------------ |

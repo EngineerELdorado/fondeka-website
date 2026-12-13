@@ -213,7 +213,7 @@ test('production HTTP gate, exemptions, infrastructure and recovery work against
     }
     const normal = await fetch(`${base}/bill-payment-api?lang=en`);
     assert.equal(normal.status, 200);
-    assert.match(await normal.text(), /Utility bill payment API for DR Congo/);
+    assert.match(await normal.text(), /Business API for utility bill payments in DR Congo/);
     enabled = true;
     for (const path of ['/', '/business', '/bills/socodee', '/docs', '/docs/faq', '/bill-payment-api', '/open', '/install/android']) {
       const response = await fetch(`${base}${path}?lang=fr`, { redirect: 'manual', headers: { 'User-Agent': iphone } });
@@ -236,7 +236,7 @@ test('production HTTP gate, exemptions, infrastructure and recovery work against
     enabled = false;
     const recovered = await fetch(`${base}/bill-payment-api?lang=fr`);
     assert.equal(recovered.status, 200);
-    assert.match(await recovered.text(), /API de paiement de factures en RDC/);
+    assert.match(await recovered.text(), /API Business pour le paiement de factures en RDC/);
     invalid = true;
     assert.equal((await fetch(`${base}/api/maintenance`)).status, 503);
     assert.equal((await fetch(`${base}/business`)).status, 200);

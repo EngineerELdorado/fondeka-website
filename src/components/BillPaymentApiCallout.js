@@ -13,7 +13,7 @@ export default function BillPaymentApiCallout({ lang = 'en', provider }) {
           : 'Explore the Fondeka API for SOCODEE, Virunga Energies, SNEL Cash Power, REGIDESO and CANAL+ in DR Congo, plus CANAL+ Rwanda. Review eligible products, customer details and payment tracking.'}
       </p>
       <Link href={`/bill-payment-api?lang=${isFrench ? 'fr' : 'en'}${anchor ? `#${anchor}` : ''}`} className="btn btn-primary mt-5">
-        {isFrench ? 'Découvrir l’API de paiement de factures' : 'Explore the utility bill payment API'}
+        {isFrench ? 'Découvrir l’API Business pour le paiement de factures' : 'Explore the Business API for utility bill payments'}
       </Link>
     </aside>
   );

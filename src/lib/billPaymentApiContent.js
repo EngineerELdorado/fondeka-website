@@ -2,16 +2,16 @@ export const billPaymentApiUpdated = '2026-12-04';
 
 export const billPaymentApiMetadata = {
   en: {
-    name: 'Utility Bill Payment API',
-    title: 'Utility Bill Payment API in DR Congo | Fondeka',
+    name: 'Business API for Utility Bill Payments',
+    title: 'Business API for Utility Bill Payments in DR Congo | Fondeka',
     description: 'Integrate electricity, water and TV bill payments: SOCODEE, Virunga Energies, SNEL Cash Power, REGIDESO and CANAL+ in DR Congo, plus CANAL+ Rwanda.',
-    keywords: ['utility bill payment API Congo', 'bill payment API DRC', 'SOCODEE API', 'Virunga Energies payment API', 'SNEL Cash Power API', 'REGIDESO payment API', 'Canal Plus Congo API', 'Canal Plus Rwanda API'],
+    keywords: ['Business API for utility bill payments in Congo', 'Business API for bill payments in DRC', 'SOCODEE API', 'Business API for Virunga Energies payments', 'SNEL Cash Power API', 'Business API for REGIDESO payments', 'Canal Plus Congo API', 'Canal Plus Rwanda API'],
   },
   fr: {
-    name: 'API de paiement de factures',
-    title: 'API de paiement de factures en RDC | Fondeka',
+    name: 'API Business pour le paiement de factures',
+    title: 'API Business pour le paiement de factures en RDC | Fondeka',
     description: 'Intégrez le paiement de factures en RDC : SOCODEE, Virunga Energies, SNEL Cash Power, REGIDESO et CANAL+, ainsi que CANAL+ Rwanda, avec l’API Fondeka.',
-    keywords: ['API paiement factures Congo', 'API paiement factures RDC', 'API SOCODEE', 'API Virunga Energies', 'API SNEL Cash Power', 'API REGIDESO', 'API Canal Plus Congo', 'API Canal Plus Rwanda'],
+    keywords: ['API Business pour le paiement de factures Congo', 'API Business pour le paiement de factures RDC', 'API SOCODEE', 'API Virunga Energies', 'API SNEL Cash Power', 'API REGIDESO', 'API Canal Plus Congo', 'API Canal Plus Rwanda'],
   },
 };
 
@@ -20,9 +20,9 @@ export const billPaymentApiMetadata = {
 export const billPaymentApiContent = {
   en: {
     home: 'Home',
-    business: 'Payment API',
+    business: 'Business API',
     kicker: 'Fondeka for businesses',
-    title: 'Utility bill payment API for DR Congo',
+    title: 'Business API for utility bill payments in DR Congo',
     intro: 'Add electricity, water and TV bill payments to your app, website or business platform with Fondeka. Connect eligible SOCODEE, Virunga Energies, SNEL Cash Power, REGIDESO and CANAL+ products through one integration, with a separate CANAL+ Rwanda product for that market.',
     audience: 'Built for fintechs, merchant platforms and businesses that want customers to pay everyday bills without leaving their service.',
     portal: 'Open the Business Portal',
@@ -30,7 +30,7 @@ export const billPaymentApiContent = {
     jumpLabel: 'On this page',
     billersLink: 'Providers and countries',
     workflowLink: 'How the integration works',
-    faqLink: 'Bill payment API questions',
+    faqLink: 'Business API questions about bill payments',
     overviewTitle: 'Electricity, water and TV',
     overview: [
       ['Electricity', 'SOCODEE · Virunga Energies · SNEL Cash Power'],
@@ -38,21 +38,21 @@ export const billPaymentApiContent = {
       ['TV subscriptions', 'CANAL+ in DR Congo and Rwanda'],
     ],
     availability: 'Availability depends on the selected country, your business account’s activation and the provider’s coverage. Confirm the products in your business catalog before offering them to customers.',
-    billersTitle: 'Bill payment API coverage in Congo and Rwanda',
+    billersTitle: 'Business API coverage for bill payments in Congo and Rwanda',
     billersIntro: 'In this guide, Congo means the Democratic Republic of the Congo (DR Congo / DRC, country code CD). Rwanda (RW) is a separate market. Choose the correct provider and country before checking an account or starting a payment.',
     accountLabel: 'Customer details',
     resultLabel: 'Payment result',
     providers: [
       {
         id: 'socodee', name: 'SOCODEE', market: 'DR Congo · electricity',
-        title: 'SOCODEE electricity payment API',
+        title: 'Business API for SOCODEE electricity payments',
         body: 'Offer SOCODEE electricity payments inside your own service when the product is enabled for your business. Select SOCODEE before collecting the meter or customer reference; an electricity reference should always stay attached to its provider.',
         account: 'The meter or customer reference required by the selected SOCODEE product, plus the amount and supported currency. Use account lookup to check the available customer information before payment.',
         result: 'Track the transaction to completion, then retrieve the receipt and any prepaid token supplied for that purchase. Keep the payment reference for customer support and reconciliation.',
       },
       {
         id: 'virunga-energies', name: 'Virunga Energies', market: 'DR Congo · electricity',
-        title: 'Virunga Energies payment API',
+        title: 'Business API for Virunga Energies payments',
         body: 'Integrate electricity payments for eligible Virunga Energies accounts. Virunga Energies serves communities in North Kivu; the applicable meter and local service coverage matter when you offer this payment option.',
         account: 'The reference required for the Virunga product available to your business. Check the returned account information and payment requirements instead of assuming another electricity provider’s meter format will work.',
         result: 'Return the confirmed payment status and available receipt details to your customer. Where a prepaid token is delivered, present the token from the completed purchase.',
@@ -66,21 +66,21 @@ export const billPaymentApiContent = {
       },
       {
         id: 'regideso', name: 'REGIDESO', market: 'DR Congo · water',
-        title: 'REGIDESO water bill payment API',
+        title: 'Business API for REGIDESO water bill payments',
         body: 'Add REGIDESO water bill payments alongside electricity and TV in the same integration. Water payments are tied to the customer’s account and, where required, a particular invoice rather than an electricity recharge token.',
         account: 'The REGIDESO customer reference and any invoice identifier required for the selected bill. Check account details and the invoice to be paid before submitting the amount and currency.',
         result: 'Use the final status, transaction reference and receipt to reconcile the water payment against the customer and invoice. Keep those references available for support requests.',
       },
       {
         id: 'canal-plus-congo', name: 'CANAL+ Congo (DRC)', market: 'DR Congo · TV subscriptions',
-        title: 'CANAL+ Congo subscription payment API',
+        title: 'Business API for CANAL+ Congo subscriptions',
         body: 'Renew eligible CANAL+ (Canal Plus) subscriptions in DR Congo from your own platform. Select the Congolese product and look up the subscriber’s available subscriptions before choosing a renewal or an available package change.',
         account: 'The subscriber or decoder reference required by the product, followed by the subscription returned by lookup. Package changes also require the matching offer and option for that subscription.',
         result: 'Track the renewal or package change and retain the receipt. Reactivation is available for eligible completed TV payments; it is a follow-up action rather than another bill payment.',
       },
       {
         id: 'canal-plus-rwanda', name: 'CANAL+ Rwanda', market: 'Rwanda · TV subscriptions',
-        title: 'CANAL+ Rwanda subscription payment API',
+        title: 'Business API for CANAL+ Rwanda subscriptions',
         body: 'Use the Rwanda-specific CANAL+ product for customers in Rwanda. Its eligible subscriptions, offers and payment requirements belong to that market and should be discovered separately from CANAL+ in DR Congo.',
         account: 'The subscriber reference accepted by the Rwanda product and the subscription selected from lookup. Use that product’s available offers, amounts and currencies for a renewal or supported package change.',
         result: 'Keep the Rwanda product and subscriber linked to the transaction through status tracking and receipt delivery. Confirm a completed renewal before telling the customer their subscription has been renewed.',
@@ -102,25 +102,25 @@ export const billPaymentApiContent = {
     ],
     pricingTitle: 'Fees, balances and going live',
     pricingBody: 'Bill-payment pricing depends on the product, currency and applicable commercial terms. The payment record includes the bill amount, fee and total debited, so your team can reconcile the cost. Confirm current rates, balance requirements and live activation with Fondeka for your intended providers.',
-    faqTitle: 'Utility bill payment API questions',
+    faqTitle: 'Business API questions about utility bill payments',
     faqs: [
       { q: 'Which utility providers can I integrate in DR Congo?', a: 'The bill-payment product families include SOCODEE, Virunga Energies and SNEL for electricity, REGIDESO for water, and CANAL+ for TV subscriptions. SNEL Cash Power meter compatibility must be confirmed. Your business catalog determines which products are currently enabled for your account and country.' },
       { q: 'Can the same integration handle CANAL+ Congo and CANAL+ Rwanda?', a: 'Yes, the integration uses the same bill-payment flow, with a separate product for each country. Select the DR Congo or Rwanda product and use its subscriber lookup, subscriptions, offers and supported currencies. A product from one country should not be used for a subscriber in the other.' },
       { q: 'Does the API return a SNEL Cash Power or electricity token?', a: 'For a supported prepaid electricity purchase, the receipt exposes the tokens supplied by the provider when available. Check the completed payment and its receipt before displaying a token. Token delivery depends on the selected product and successful provider processing.' },
       { q: 'Is collecting Mobile Money the same as paying a utility bill?', a: 'They are separate operations. A collection receives money from a customer; a bill payment pays the selected utility or TV service from the business’s Fondeka fiat balance. Plan how the business balance is funded and how the collection and bill-payment references will be reconciled.' },
       { q: 'Are utility bill payments always instant?', a: 'No. Acceptance means the payment has been received for processing. Provider availability and processing can affect completion. Use the final status and receipt to confirm delivery, and keep the original reference while a payment is unresolved.' },
-      { q: 'How do I get access and pricing for the bill payment API?', a: 'Open the Business Portal or contact Fondeka with the providers, countries and expected payment volumes for your service. Confirm product eligibility, account verification, commercial terms and live activation, then test the integration in Sandbox before launch.' },
+      { q: 'How do I get access and pricing for the Business API for bill payments?', a: 'Open the Business Portal or contact Fondeka with the providers, countries and expected payment volumes for your service. Confirm product eligibility, account verification, commercial terms and live activation, then test the integration in Sandbox before launch.' },
     ],
     ctaTitle: 'Bring everyday bill payments into your product',
     ctaBody: 'Tell us which electricity, water and TV providers your customers need. We can confirm the eligible products and next steps for your business.',
     consumerLink: 'Looking to pay your own bill? Explore bill payments in the Fondeka app.',
-    relatedLink: 'Explore the Fondeka payment API',
+    relatedLink: 'Explore the Fondeka Business API',
   },
   fr: {
     home: 'Accueil',
-    business: 'API de paiement',
+    business: 'API Business',
     kicker: 'Fondeka pour les entreprises',
-    title: 'API de paiement de factures en RDC',
+    title: 'API Business pour le paiement de factures en RDC',
     intro: 'Ajoutez le paiement de factures d’électricité, d’eau et de télévision à votre application, site web ou plateforme métier avec Fondeka. Intégrez les produits éligibles SOCODEE, Virunga Energies, SNEL Cash Power, REGIDESO et CANAL+ depuis une seule intégration, avec un produit CANAL+ Rwanda distinct pour ce marché.',
     audience: 'Pour les fintechs, les plateformes marchandes et les entreprises qui souhaitent permettre à leurs clients de payer leurs factures sans quitter leur service.',
     portal: 'Ouvrir le portail Business',
@@ -143,14 +143,14 @@ export const billPaymentApiContent = {
     providers: [
       {
         id: 'socodee', name: 'SOCODEE', market: 'RDC · électricité',
-        title: 'API de paiement d’électricité SOCODEE',
+        title: 'API Business pour le paiement d’électricité SOCODEE',
         body: 'Proposez le paiement d’électricité SOCODEE dans votre propre service lorsque le produit est activé pour votre entreprise. Sélectionnez SOCODEE avant de recueillir le numéro de compteur ou la référence client : une référence d’électricité doit toujours rester associée à son fournisseur.',
         account: 'Le numéro de compteur ou la référence client demandé par le produit SOCODEE choisi, ainsi que le montant et la devise acceptée. Vérifiez les informations client disponibles avec la recherche de compte avant le paiement.',
         result: 'Suivez l’opération jusqu’à sa confirmation, puis récupérez le reçu et tout jeton prépayé fourni pour cet achat. Conservez la référence du paiement pour l’assistance client et le rapprochement.',
       },
       {
         id: 'virunga-energies', name: 'Virunga Energies', market: 'RDC · électricité',
-        title: 'API de paiement Virunga Energies',
+        title: 'API Business pour les paiements Virunga Energies',
         body: 'Intégrez le paiement d’électricité pour les comptes Virunga Energies éligibles. Virunga Energies dessert des communautés du Nord-Kivu ; le compteur concerné et la couverture locale du service comptent lorsque vous proposez ce moyen de paiement.',
         account: 'La référence demandée pour le produit Virunga disponible pour votre entreprise. Vérifiez les informations du compte et les exigences de paiement retournées, sans supposer que le format de compteur d’un autre fournisseur conviendra.',
         result: 'Transmettez au client le statut confirmé du paiement et les informations de reçu disponibles. Lorsqu’un jeton prépayé est livré, affichez celui de l’achat terminé.',
@@ -164,7 +164,7 @@ export const billPaymentApiContent = {
       },
       {
         id: 'regideso', name: 'REGIDESO', market: 'RDC · eau',
-        title: 'API de paiement de factures d’eau REGIDESO',
+        title: 'API Business pour le paiement de factures d’eau REGIDESO',
         body: 'Ajoutez le paiement des factures d’eau REGIDESO à l’électricité et à la télévision dans la même intégration. Le paiement d’eau est lié au compte client et, si nécessaire, à une facture précise, plutôt qu’à un jeton de recharge électrique.',
         account: 'La référence client REGIDESO et tout identifiant de facture requis pour le paiement choisi. Vérifiez le compte et la facture à régler avant d’envoyer le montant et la devise.',
         result: 'Utilisez le statut final, la référence d’opération et le reçu pour rapprocher le paiement d’eau du client et de sa facture. Gardez ces références disponibles pour les demandes d’assistance.',
@@ -200,7 +200,7 @@ export const billPaymentApiContent = {
     ],
     pricingTitle: 'Frais, solde et mise en production',
     pricingBody: 'La tarification dépend du produit, de la devise et des conditions commerciales applicables. L’opération indique le montant de la facture, les frais et le total débité pour permettre le rapprochement. Confirmez avec Fondeka les tarifs actuels, le solde nécessaire et l’activation en production pour les fournisseurs souhaités.',
-    faqTitle: 'Questions sur l’API de paiement de factures',
+    faqTitle: 'Questions sur l’API Business pour le paiement de factures',
     faqs: [
       { q: 'Quels fournisseurs puis-je intégrer en RDC ?', a: 'Les familles de produits de paiement de factures comprennent SOCODEE, Virunga Energies et SNEL pour l’électricité, REGIDESO pour l’eau et CANAL+ pour les abonnements TV. La compatibilité des compteurs SNEL Cash Power doit être confirmée. Votre catalogue Business détermine les produits actuellement activés pour votre compte et votre pays.' },
       { q: 'La même intégration peut-elle gérer CANAL+ Congo et CANAL+ Rwanda ?', a: 'Oui, l’intégration utilise le même parcours de paiement de facture, avec un produit distinct pour chaque pays. Sélectionnez le produit RDC ou Rwanda et utilisez sa recherche d’abonné, ses abonnements, ses offres et ses devises acceptées. Un produit d’un pays ne doit pas servir pour un abonné de l’autre.' },
@@ -212,6 +212,6 @@ export const billPaymentApiContent = {
     ctaTitle: 'Intégrez les factures du quotidien à votre produit',
     ctaBody: 'Indiquez les fournisseurs d’électricité, d’eau et de TV dont vos clients ont besoin. Nous pourrons confirmer les produits éligibles et les prochaines étapes pour votre entreprise.',
     consumerLink: 'Vous souhaitez payer votre propre facture ? Découvrez les paiements dans l’application Fondeka.',
-    relatedLink: 'Découvrir l’API de paiement Fondeka',
+    relatedLink: 'Découvrir l’API Business Fondeka',
   },
 };

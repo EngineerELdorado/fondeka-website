@@ -95,7 +95,7 @@ export default function BusinessPage({ searchParams }) {
               </article>
             ))}
           </div>
-          <Link href={`/docs/faq?lang=${lang}`} className="btn btn-ghost mt-5">{lang === 'fr' ? 'FAQ API de paiement : frais, accès et Sandbox' : 'Payment API FAQ: fees, access and Sandbox'}<span aria-hidden="true" className="ml-3">→</span></Link>
+          <Link href={`/docs/faq?lang=${lang}`} className="btn btn-ghost mt-5">{lang === 'fr' ? 'FAQ API Business : frais, accès et Sandbox' : 'Business API FAQ: fees, access and Sandbox'}<span aria-hidden="true" className="ml-3">→</span></Link>
         </div>
       </section>
 

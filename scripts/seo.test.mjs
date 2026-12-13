@@ -48,7 +48,7 @@ test('existing Business page URL conventions stay compatible', () => {
   assert.equal(servicePath('cards', 'fr'), '/cards');
 });
 
-test('bill payment API languages have their own canonical and reciprocal alternates', () => {
+test('bill-payment Business API languages have their own canonical and reciprocal alternates', () => {
   for (const lang of ['en', 'fr']) {
     const metadata = createMetadata('billPaymentApi', lang);
     assert.equal(metadata.alternates.canonical, `/bill-payment-api?lang=${lang}`);
@@ -111,7 +111,7 @@ test('bill payment pages serve crawlable localized content, links, metadata and 
   }
 });
 
-test('bill payment API stays accessible to mobile visitors and Googlebot', { skip: !testBaseUrl }, async () => {
+test('bill-payment Business API stays accessible to mobile visitors and Googlebot', { skip: !testBaseUrl }, async () => {
   const agents = [
     'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',
     'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36',
@@ -126,7 +126,7 @@ test('bill payment API stays accessible to mobile visitors and Googlebot', { ski
   }
 });
 
-test('sitemap publishes both localized bill payment API URLs', { skip: !testBaseUrl }, async () => {
+test('sitemap publishes both localized bill-payment Business API URLs', { skip: !testBaseUrl }, async () => {
   const response = await fetch(`${testBaseUrl}/sitemap.xml`);
   assert.equal(response.status, 200);
   const xml = await response.text();

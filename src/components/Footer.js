@@ -27,8 +27,8 @@ export default function Footer(){
             <li><a href={`/paypal-congo?lang=${lang}`} className="hover:text-fondeka-green">PayPal Congo</a></li>
             <li><a href={`/commerce?lang=${lang}`} className="hover:text-fondeka-green">Commerce</a></li>
             <li><a href={`/business?lang=${lang}`} className="hover:text-fondeka-green">{t('section.businessTitle')}</a></li>
-            <li><a href={`/bill-payment-api?lang=${lang}`} className="hover:text-fondeka-green">{lang === 'fr' ? 'API de paiement de factures' : 'Utility Bill Payment API'}</a></li>
-            <li><a href={`/docs/faq?lang=${lang}`} className="hover:text-fondeka-green">{lang === 'fr' ? 'FAQ API de paiement' : 'Payment API FAQ'}</a></li>
+            <li><a href={`/bill-payment-api?lang=${lang}`} className="hover:text-fondeka-green">{lang === 'fr' ? 'API Business pour le paiement de factures' : 'Business API for Utility Bill Payments'}</a></li>
+            <li><a href={`/docs/faq?lang=${lang}`} className="hover:text-fondeka-green">{lang === 'fr' ? 'FAQ API Business' : 'Business API FAQ'}</a></li>
             <li><a href={businessAppUrl} className="hover:text-fondeka-green">{t('nav.business')}</a></li>
           </ul>
         </div>
