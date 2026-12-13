@@ -82,6 +82,7 @@ export default function Home() {
                             <div className="kicker">{t('hero.kicker')}</div>
                             <h1 className="display hero-3d-title">{t('hero.title')}</h1>
                             <p className="mt-4 text-gray-700 max-w-lg">{t('hero.body')}</p>
+                            <p className="mt-3 max-w-lg text-sm leading-6 text-gray-600">{t('hero.providerDisclosure')}</p>
 
                             <DownloadAppButton
                                 className="mt-6 max-w-xl"

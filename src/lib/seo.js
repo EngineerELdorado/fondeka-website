@@ -702,8 +702,8 @@ export const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/logo-icon.svg`,
   description:
-    'Fondeka is a digital bank and fintech platform built in DR Congo for Africa, offering payments, cards, online stores, POS tools and a Business API for small businesses, students and startups.',
-  slogan: 'The digital bank and Fintech for everyday financial services',
+    'Fondeka is a provider of mobile money value added services built in DR Congo for Africa, offering payments, cards, online stores, POS tools and a Business API for individuals, small businesses, students and startups.',
+  slogan: 'Payment tools for individuals and businesses',
   areaServed: [
     { '@type': 'Country', name: 'Democratic Republic of the Congo' },
     { '@type': 'Place', name: 'Africa' },
