@@ -54,14 +54,14 @@ export default function Page(){
     t('product.crypto.mobileMoney.point4'),
   ];
   const countryTerms = [
-    'stablecoin app Congo',
-    'stablecoin app RDC',
-    'buy stablecoins with Mobile Money',
-    'sell stablecoins to Mobile Money',
-    'stablecoins Mobile Money Africa',
-    'buy stablecoins Congo',
+    'crypto app Congo',
+    'cryptos app RDC',
+    'buy crypto with Mobile Money',
+    'sell crypto to Mobile Money',
+    'crypto Mobile Money Africa',
+    'buy Bitcoin Congo',
     'buy USDT Congo',
-    'send stablecoins Africa',
+    'send crypto Africa',
   ];
 
   return (

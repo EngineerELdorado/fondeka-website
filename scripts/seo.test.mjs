@@ -30,7 +30,7 @@ test('FAQ languages have stable explicit canonicals and reciprocal alternates', 
       en: '/docs/faq?lang=en', fr: '/docs/faq?lang=fr', 'x-default': '/docs/faq',
     });
     assert.ok(metadata.title.includes('Mobile Money'));
-    assert.ok(metadata.title.toLowerCase().includes('stablecoin'));
+    assert.ok(metadata.title.toLowerCase().includes('crypto'));
     assert.ok(metadata.description.includes(lang === 'fr' ? 'RDC' : 'DR Congo'));
     assert.ok(metadata.description.includes('Sandbox'));
     assert.ok(existsSync(new URL(`../public${metadata.openGraph.images[0].url}`, import.meta.url)));

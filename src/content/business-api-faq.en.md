@@ -1,6 +1,6 @@
-# Fondeka Business API FAQ: Mobile Money, stablecoins and fees
+# Fondeka Business API FAQ: Mobile Money, crypto and fees
 
-Learn how to integrate Mobile Money and stablecoin payments with Fondeka in DR Congo and supported African markets, including fees, eligibility and Sandbox testing.
+Learn how to integrate Mobile Money and crypto payments with Fondeka in DR Congo and supported African markets, including fees, eligibility and Sandbox testing.
 
 Fondeka built this API for **students, freelancers, small businesses and startups that do not yet have the administrative documents needed to integrate directly with many payment aggregators**. You can build and test your payment flow through Fondeka, then use real payments when your account and the relevant payment routes are ready.
 
@@ -10,7 +10,7 @@ This guide explains what you get, why access is paid, how transaction fees work,
 
 | Question                                        | Short answer                                                                                                                                                                                           |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| What can I build?                               | Mobile Money and stablecoin collections and payouts, connected to your own application.                                                                                                                    |
+| What can I build?                               | Mobile Money and crypto collections and payouts, connected to your own application.                                                                                                                    |
 | Who is it for?                                  | Students, freelancers, independent developers, small businesses and early-stage startups, including projects still preparing company documents.                                                        |
 | Why pay for access?                             | Fondeka simplifies the integration and operational work involved in connecting to payment aggregators.                                                                                                 |
 | What are the transaction fees?                  | On average, approximately 3% for the aggregator plus 2% for Fondeka, combined into one approximately 5% fee per operation. Actual fees vary by operator and payment route.                             |
@@ -26,8 +26,8 @@ This guide explains what you get, why access is paid, how transaction fees work,
 - [Business API transaction fees and examples](#business-api-transaction-fees-and-examples)
 - [Sandbox vs Live: testing the Business API](#sandbox-vs-live-testing-the-business-api)
 - [Getting started: API keys, Business ID and credentials](#getting-started-api-keys-business-id-and-credentials)
-- [Mobile Money and stablecoin collections](#mobile-money-and-stablecoin-collections)
-- [Mobile Money and stablecoin payouts](#mobile-money-and-stablecoin-payouts)
+- [Mobile Money and crypto collections](#mobile-money-and-crypto-collections)
+- [Mobile Money and crypto payouts](#mobile-money-and-crypto-payouts)
 - [API wallets, currencies and settlement](#api-wallets-currencies-and-settlement)
 - [Payment statuses, webhooks and idempotent retries](#payment-statuses-webhooks-and-idempotent-retries)
 - [Business API security and identity verification](#business-api-security-and-identity-verification)
@@ -39,7 +39,7 @@ This guide explains what you get, why access is paid, how transaction fees work,
 
 ### 1. What is the Fondeka Business API?
 
-The Fondeka Business API is a REST API for collecting customer payments and sending supported Mobile Money and stablecoin payouts from your own website or application.
+The Fondeka Business API is a REST API for collecting customer payments and sending supported Mobile Money and crypto payouts from your own website or application.
 
 For example, a customer places an order on your website. Your server asks Fondeka to collect the payment using a supported method. Fondeka processes the request and sends your server an update when the result is known. Your application can then update the order.
 
@@ -84,8 +84,8 @@ The published payment guides cover four main flows:
 | ----------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Mobile Money collection | Requests payment from a customer's supported Mobile Money account.                  | A customer pays for an order using their phone.                                    |
 | Mobile Money payout     | Sends money to a supported recipient's Mobile Money account.                        | Your application pays a supplier.                                                  |
-| Stablecoin collection       | Creates stablecoin payment instructions for a price expressed in fiat money.            | A customer pays a USD-priced invoice using a supported stablecoin/network combination. |
-| Stablecoin payout           | Uses a fiat wallet balance to send the quoted stablecoin amount to a supported address. | Your application pays an eligible recipient on the selected network.               |
+| Crypto collection       | Creates crypto payment instructions for a price expressed in fiat money.            | A customer pays a USD-priced invoice using a supported crypto/network combination. |
+| Crypto payout           | Uses a fiat wallet balance to send the quoted crypto amount to a supported address. | Your application pays an eligible recipient on the selected network.               |
 
 The API also provides payment lookup, wallet balances and tools for Sandbox testing.
 
@@ -103,7 +103,7 @@ Depending on the offer shown to your account, API access may be included in a Bu
 
 ### 9. Does the API include every feature in the Fondeka app?
 
-The API described here is focused on supported Mobile Money and stablecoin collections and payouts. The app may offer other products, such as cards or other financial services, with their own rules and interfaces.
+The API described here is focused on supported Mobile Money and crypto collections and payouts. The app may offer other products, such as cards or other financial services, with their own rules and interfaces.
 
 A feature appearing in the app, or a method name appearing in a technical list, does not automatically mean that it is available through this Business API. Use the current API catalog and guides for your integration.
 
@@ -168,9 +168,9 @@ Use the fiat currency accepted for the selected payment and settlement route. So
 
 Do not select a currency only because it exists in a wallet list or in a code example. The applicable conversion, fees and route availability must be checked for your actual request. Keep the currency displayed clearly beside every amount shown to the customer.
 
-### 17. Which stablecoins and networks can I use?
+### 17. Which cryptocurrencies and networks can I use?
 
-Use the stablecoin methods and compatible networks currently returned for your account. The guides include examples such as USDT on TRC20, but an example is not a permanent list of everything available.
+Use the crypto methods and compatible networks currently returned for your account. The guides include examples such as USDT on TRC20, but an example is not a permanent list of everything available.
 
 The asset and network must match. A token supported on one network is not automatically supported on another. Show the exact returned network, address, token amount and any invoice expiry to the customer.
 
@@ -184,7 +184,7 @@ Build your interface to handle a route becoming unavailable. Confirm the latest 
 
 Yes, more coverage is planned as Fondeka expands its supported connections. Check the app, API area and Fondeka announcements for additions.
 
-If your project needs a country, operator, currency or blockchain network that is not currently available, contact support with the details. A requested route should only be advertised to your customers after its availability has been confirmed.
+If your project needs a country, operator, currency or crypto network that is not currently available, contact support with the details. A requested route should only be advertised to your customers after its availability has been confirmed.
 
 ## API access, activation and Business Tools pricing
 
@@ -234,7 +234,7 @@ Once Fondeka confirms the payment and your account's access is active, you can u
 2. **API credential management**, including separate Sandbox and Live credentials, subject to the applicable account rules.
 3. **A separate webhook signing secret**, so your server can verify notifications from Fondeka.
 4. **Guides for the four payment flows**, plus explanations of amounts, payment states and errors.
-5. **The available payment-method and blockchain network catalog**, with the relevant identifiers and current fee information.
+5. **The available payment-method and crypto-network catalog**, with the relevant identifiers and current fee information.
 6. **Sandbox tools**, including virtual wallet funding, virtual balances, history and supported test scenarios.
 7. **Dedicated API wallet and transaction views**, with the selected environment kept visible.
 8. **Credential controls**, such as updating a webhook URL and revoking a key.
@@ -261,7 +261,7 @@ Sandbox has its own virtual funding tools for testing. Virtual funds cannot be w
 
 ### 29. How can I pay the access charge?
 
-Use the payment methods returned on your activation screen. Depending on availability, these can include a Fondeka balance, Mobile Money, stablecoins or bank-transfer instructions.
+Use the payment methods returned on your activation screen. Depending on availability, these can include a Fondeka balance, Mobile Money, crypto or bank-transfer instructions.
 
 Review the access amount, payment-processing fees and final total before confirming. Follow the exact instructions for the selected method. The methods used to purchase access are separate from the methods your own application can use through the Business API.
 
@@ -275,7 +275,7 @@ Some payment methods complete asynchronously. A payment being submitted, or mone
 
 Yes. An accepted pending payment should be resumed through its existing reference and instructions. Closing the screen does not by itself cancel the payment.
 
-When you return, check the pending payment before starting another one. If you have already sent a bank transfer or stablecoin payment, avoid sending it a second time merely because the screen still shows a pending status.
+When you return, check the pending payment before starting another one. If you have already sent a bank transfer or crypto payment, avoid sending it a second time merely because the screen still shows a pending status.
 
 ### 32. What happens if pricing changes while my access payment is pending?
 
@@ -297,7 +297,7 @@ Your project must fit the supported payment flows. If you expect substantial vol
 
 ## Business API transaction fees and examples
 
-### 35. What are the Mobile Money and stablecoin API transaction fees?
+### 35. What are the Mobile Money and crypto API transaction fees?
 
 Fondeka combines the aggregator’s fee and its own fee into one charge for each payment operation. The average consolidated fee is approximately 5%; the actual rate depends on the operator and payment route.
 
@@ -333,7 +333,7 @@ For that reason, applying a hard-coded 5% to every request would be misleading. 
 
 ### 39. Where can I find API fees by operator and payment route?
 
-After access is active, open **API Guides → Available payment methods** in the Business portal. Explore the relevant operator or stablecoin method and check the fee information for the operation and currency you intend to use.
+After access is active, open **API Guides → Available payment methods** in the Business portal. Explore the relevant operator or crypto method and check the fee information for the operation and currency you intend to use.
 
 A catalog or fee range helps you understand pricing. The actual amount and destination can affect routing and the final calculation. Use the current server-calculated amounts for the payment rather than estimating a final charge from the FAQ or an old catalog screenshot.
 
@@ -363,7 +363,7 @@ Assume the returned fee is 5 USD in each example:
 | Payout, EXCLUSIVE     |          100 USD net | 5 USD |  Wallet is debited 105 USD | Recipient receives 100 USD of the quoted payout value |
 | Payout, INCLUSIVE     | 100 USD total budget | 5 USD |  Wallet is debited 100 USD |  Recipient receives 95 USD of the quoted payout value |
 
-These examples assume the stated fee has already been calculated. They do not imply that every 100 USD request produces a 5 USD fee. For stablecoins, the actual token amount comes from the returned conversion instructions.
+These examples assume the stated fee has already been calculated. They do not imply that every 100 USD request produces a 5 USD fee. For crypto, the actual token amount comes from the returned conversion instructions.
 
 ### 43. What do “amount,” “fee” and “gross amount” mean?
 
@@ -380,11 +380,11 @@ Request amounts use normal currency units: `10` with `currency: "USD"` means 10 
 
 [Read the payment amounts and fee-mode guide](https://web.fondeka.com/docs/business-api/concepts.md).
 
-### 44. Do currency conversion or stablecoin rates affect the result?
+### 44. Do currency conversion or crypto rates affect the result?
 
-They can. The request's fiat amount, the selected payment route, any necessary currency conversion and the stablecoin instructions have different roles.
+They can. The request's fiat amount, the selected payment route, any necessary currency conversion and the crypto instructions have different roles.
 
-Use the amounts and currencies returned for the actual payment. For stablecoins, use the returned token quantity, asset and network. Do not assume that 100 USD means 100 tokens, that a rate is always 1:1, or that a test rate is a real market rate.
+Use the amounts and currencies returned for the actual payment. For crypto, use the returned token quantity, asset and network. Do not assume that 100 USD means 100 tokens, that a rate is always 1:1, or that a test rate is a real market rate.
 
 ### 45. Is every charge outside Fondeka included in the consolidated fee?
 
@@ -400,7 +400,7 @@ Do not assume that paying a collection fee makes the later payout free, or that 
 
 ### 47. Are fees fixed forever, and are failed-payment fees automatically refunded?
 
-Review current pricing for each new operation. An accepted API payment retains its accepted pricing rather than being repriced merely because configuration changes later. A completed stablecoin collection can still have reconciled amounts that differ from its initial estimate when the customer underpays or overpays.
+Review current pricing for each new operation. An accepted API payment retains its accepted pricing rather than being repriced merely because configuration changes later. A completed crypto collection can still have reconciled amounts that differ from its initial estimate when the customer underpays or overpays.
 
 A failure status alone does not establish that money or fees have been returned. Refund handling depends on the operation and applicable policy. Check the relevant wallet records and contact support if the result is unclear. Do not automatically send another payout to compensate for a failed or unresolved one.
 
@@ -446,7 +446,7 @@ Keep your environment configuration explicit on your server. For example, store 
 
 No. Sandbox has a virtual top-up feature. It adds test funds to the selected virtual currency wallet so you can exercise payouts and wallet calculations.
 
-These funds have no cash value. They do not increase your real account balance, cannot pay for actual purchases and cannot be withdrawn. Use only the Sandbox tools for virtual funding; never send real money or real stablecoins to a Sandbox payment instruction.
+These funds have no cash value. They do not increase your real account balance, cannot pay for actual purchases and cannot be withdrawn. Use only the Sandbox tools for virtual funding; never send real money or real crypto to a Sandbox payment instruction.
 
 ### 54. Can I test currency conversion in Sandbox?
 
@@ -456,13 +456,13 @@ Sandbox conversion is for learning how your integration handles amounts, balance
 
 ### 55. Can I test failures as well as successful payments?
 
-Yes. The error catalog describes supported simulations for the relevant operation. Examples can include a rejected request, insufficient funds, a canceled payment, an expired stablecoin invoice, a network failure or a payment waiting for confirmations.
+Yes. The error catalog describes supported simulations for the relevant operation. Examples can include a rejected request, insufficient funds, a canceled payment, an expired crypto invoice, a network failure or a payment waiting for confirmations.
 
 Developers can use the documented Sandbox simulation header, `X-Simulate-Error-Code`, with a supported value. Some simulations reject the request immediately; others accept the payment and produce a later outcome. Your application should handle both situations correctly.
 
 ### 56. Can I test a payment that remains pending?
 
-Yes, where the error catalog advertises a compatible pending scenario. For example, a `crypto-confirmations-pending` simulation remains in `PROCESSING` instead of producing a completed or failed event.
+Yes, where the error catalog advertises a compatible pending scenario. For example, a crypto-confirmations-pending simulation remains in `PROCESSING` instead of producing a completed or failed event.
 
 This is useful for checking that your app does not deliver goods, release funds or send a duplicate payout while the result is unresolved. A simulated pending payment does not become a success merely because your own waiting timer ends.
 
@@ -474,7 +474,7 @@ Those figures are test fixtures, not a commercial offer. Use the actual Live fee
 
 ### 58. Does a successful Sandbox payment prove that an operator will accept a Live payment?
 
-No. Sandbox exercises the integration flow without making a real provider request. It does not prove that a real phone number, stablecoin wallet address, country/currency combination or transaction amount will be accepted in Live.
+No. Sandbox exercises the integration flow without making a real provider request. It does not prove that a real phone number, crypto address, country/currency combination or transaction amount will be accepted in Live.
 
 Before launch, confirm the actual route, account eligibility, limits, fees and Live availability. Then verify the relevant Live flow with an appropriate small real operation when the service is enabled.
 
@@ -572,7 +572,7 @@ The API uses HTTPS requests and JSON, so you can integrate it from a language or
 
 The documentation also includes an OpenAPI reference and a Sandbox Postman collection. These are integration aids and examples; your production application still needs secure configuration, durable payment records, error handling and a verified webhook receiver.
 
-## Mobile Money and stablecoin collections
+## Mobile Money and crypto collections
 
 ### 72. How do I accept Mobile Money payments on my website with Fondeka?
 
@@ -584,11 +584,11 @@ Depending on the operator, the customer may need to approve the request on their
 
 ### 73. Does my customer need a Fondeka account to pay?
 
-Customers using the documented Mobile Money or stablecoin collection flows do not need a Fondeka merchant account or access to your Business portal. Your business holds the Fondeka account and API credentials.
+Customers using the documented Mobile Money or crypto collection flows do not need a Fondeka merchant account or access to your Business portal. Your business holds the Fondeka account and API credentials.
 
 For a Mobile Money collection, the payer uses the supported Mobile Money account associated with their phone number.
 
-For a stablecoin collection, the customer follows the returned invoice instructions using a suitable external wallet or service. The payer must still meet the requirements of the payment method they are using.
+For a crypto collection, the customer follows the returned invoice instructions using a suitable external wallet or service. The payer must still meet the requirements of the payment method they are using.
 
 ### 74. What phone number format should I use?
 
@@ -602,21 +602,21 @@ The payment may fail or expire according to the provider's outcome. Your applica
 
 Until the final outcome is established, do not automatically issue a replacement request. If the original payment is confirmed failed and the customer wants to try again, treat that as a deliberate new payment attempt with its own identity.
 
-### 76. How do I accept stablecoin payments for a fiat-priced invoice?
+### 76. How do I accept crypto payments for a fiat-priced invoice?
 
-You request a price in fiat currency, such as 25 USD, and select a supported stablecoin method and network. Fondeka creates the payment instructions asynchronously.
+You request a price in fiat currency, such as 25 USD, and select a supported crypto method and network. Fondeka creates the payment instructions asynchronously.
 
 Once available, show the customer the returned asset, network, address, token quantity and expiry or invoice link. Your application must not invent an address, substitute a network or calculate its own token quantity from an assumed rate.
 
-[Read the stablecoin collection guide](https://web.fondeka.com/docs/business-api/guides/crypto-collection.md).
+[Read the crypto collection guide](https://web.fondeka.com/docs/business-api/guides/crypto-collection.md).
 
 ### 77. Does “25 USD paid in USDT” mean the customer sends exactly 25 USDT?
 
-Use the returned token amount. The request's `amount` and `currency` describe the fiat-priced operation. The stablecoin instructions describe what the customer must actually transfer.
+Use the returned token amount. The request's `amount` and `currency` describe the fiat-priced operation. The crypto instructions describe what the customer must actually transfer.
 
 The fee mode, conversion and route can affect that quantity. Even when a token aims to track a fiat currency, your integration must display the quoted instructions rather than assuming a universal 1:1 relationship.
 
-### 78. What if a stablecoin customer underpays, overpays or uses an expired invoice?
+### 78. What if a crypto customer underpays, overpays or uses an expired invoice?
 
 Read the actual final payment result. A completed collection's amount represents the reconciled net settlement, which can differ from the original estimate after an underpayment or overpayment.
 
@@ -628,7 +628,7 @@ After your server has established that the correct payment is `COMPLETED`, belon
 
 A browser success page, customer screenshot, HTTP 202 response or unverified webhook is not sufficient evidence on its own. Keep your order-to-payment mapping and check the completed settlement before fulfilling.
 
-## Mobile Money and stablecoin payouts
+## Mobile Money and crypto payouts
 
 ### 80. How do I send a Mobile Money payout through the API?
 
@@ -638,13 +638,13 @@ The wallet must have enough available funds to cover the gross debit, including 
 
 [Read the Mobile Money payout guide](https://web.fondeka.com/docs/business-api/guides/mobile-money-payout.md).
 
-### 81. How do I send a stablecoin payout from a Fondeka fiat wallet?
+### 81. How do I send a crypto payout from a Fondeka fiat wallet?
 
-You specify the fiat amount to use, the supported stablecoin method/network and the recipient's address. The operation uses the quoted conversion and debits or reserves the gross fiat amount from the account wallet.
+You specify the fiat amount to use, the supported crypto method/network and the recipient's address. The operation uses the quoted conversion and debits or reserves the gross fiat amount from the account wallet.
 
 The recipient receives the quoted token quantity on the selected network. Check the address and network carefully. A transfer to the wrong address or network may be unrecoverable, so do not infer compatibility from similar-looking address formats.
 
-[Read the stablecoin payout guide](https://web.fondeka.com/docs/business-api/guides/crypto-payout.md).
+[Read the crypto payout guide](https://web.fondeka.com/docs/business-api/guides/crypto-payout.md).
 
 ### 82. Must I fund the wallet before sending a payout?
 
@@ -680,7 +680,7 @@ Contact support with the payment reference when you need help with an accepted o
 
 ### 87. Where does collected money go?
 
-A completed collection credits the relevant fiat wallet of the Business's owning Fondeka account according to the confirmed settlement. For stablecoin collections, the documented flow settles the confirmed proceeds in fiat.
+A completed collection credits the relevant fiat wallet of the Business's owning Fondeka account according to the confirmed settlement. For crypto collections, the documented flow settles the confirmed proceeds in fiat.
 
 The collection does not become available money merely because it was submitted. Check completion, the settled currency and the actual net amount. If your application has several businesses or orders, keep your own records of which collection belongs to which activity.
 
@@ -690,13 +690,13 @@ The documented collection flow settles to the relevant Fondeka account wallet. D
 
 Moving funds onward is a separate action using a supported account or payout flow, with its own availability, fees and requirements. If your business needs a particular bank-settlement arrangement, confirm it with Fondeka before designing your operations around it.
 
-### 89. What is the difference between a payment currency, a wallet currency and a stablecoin?
+### 89. What is the difference between a payment currency, a wallet currency and a crypto asset?
 
 They describe different parts of the operation:
 
 - The **fiat request/wallet currency** identifies the money value used by the API request, such as USD or KES.
-- The **payment method** identifies the operator or stablecoin used for payment.
-- The **blockchain network and token amount**, when applicable, identify the actual blockchain instructions.
+- The **payment method** identifies the operator or crypto asset used for payment.
+- The **crypto network and token amount**, when applicable, identify the actual blockchain instructions.
 
 Keep those values separate in your application. For example, choosing a USDT method does not mean you should replace a USD fiat request currency with `USDT`.
 
@@ -714,7 +714,7 @@ Within one environment, the relevant balances belong to the owning account. Mult
 
 ### 92. How long does a payment take, and what limits apply?
 
-Timing depends on the method, customer approval, provider response and, for stablecoins, network confirmations. There is no single completion time that applies to every operation in every country.
+Timing depends on the method, customer approval, provider response and, for crypto, network confirmations. There is no single completion time that applies to every operation in every country.
 
 Minimums, maximums, verification requirements and available-balance rules also depend on the route and account. Check current information for your use case. A request accepted for processing can still have an unresolved outcome; do not turn a user-interface timeout into a claim that the payment failed.
 
@@ -722,7 +722,7 @@ Minimums, maximums, verification requirements and available-balance rules also d
 
 ### 93. What do ACCEPTED, PROCESSING, COMPLETED and FAILED mean?
 
-The Fondeka Business API returns four statuses for Mobile Money and stablecoin payments:
+The Fondeka Business API returns four statuses for Mobile Money and crypto payments:
 
 | Status       | Meaning                                                                                           | What your app should do                                                       |
 | ------------ | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -898,7 +898,7 @@ Include:
 - The operation: collection, payout, access activation, credential management or another action.
 - The Fondeka payment or purchase reference, when one exists.
 - The request ID, error code and approximate date/time.
-- The country, operator or blockchain network, currency and amount involved, when relevant.
+- The country, operator or crypto network, currency and amount involved, when relevant.
 - A description of what you have already checked, with secrets removed from any screenshot or sample.
 
 This helps support distinguish a payment still processing from an access, configuration, integration or provider issue.

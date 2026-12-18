@@ -183,7 +183,7 @@ export default function BillPaymentProviderPage({ params }) {
               Why use Fondeka for {provider.displayName}?
             </h2>
             <ul className="mt-5 space-y-3 text-sm text-gray-700">
-              <li>One account for bill payments, airtime, cards, stablecoins, and everyday financial services.</li>
+              <li>One account for bill payments, airtime, cards, crypto, and everyday financial services.</li>
               <li>Clear transaction status for payments that are processing, completed, or failed.</li>
               <li>Receipt and reference details after the provider completes the payment.</li>
             </ul>

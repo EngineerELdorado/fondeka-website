@@ -50,14 +50,14 @@ export default function Page() {
                                 <li>• Paiements par lien & QR (facturation, crowdfunding)</li>
                                 <li>• Paiement de factures & recharges</li>
                                 <li>• eSIM pour une connectivité instantanée</li>
-                                <li>• On/Off-ramp de stablecoins et conservation (conforme)</li>
+                                <li>• On/Off-ramp crypto et conservation (conforme)</li>
                                 <li>• Outils d'épargne pour mieux planifier vos finances</li>
                             </ul>
                         </div>
                         <div className="card">
                             <h3 className="font-semibold">Encaissements & décaissements</h3>
                             <ul className="mt-3 text-sm text-gray-700 space-y-2">
-                                <li>• Encaissez via Mobile Money, cartes, virement et stablecoins</li>
+                                <li>• Encaissez via Mobile Money, cartes, virement et crypto</li>
                                 <li>• Payez vers Mobile Money, banques, cartes et wallets</li>
                                 <li>• Statuts en temps réel & webhooks</li>
                                 <li>• Procédures de règlement en mode normal et crise</li>
@@ -105,7 +105,7 @@ export default function Page() {
                                 • Étendre les API B2B (collecte & payout) & Business tools(eg POS).<br/>
                                 • Intégrer les réseaux Mobile Money & cartes (Afrique centrale/orientale).<br/>
                                 • S’étendre au Rwanda, Kenya, Zambie.<br/>
-                                • Conversion et règlement en stablecoins ; atteindre 10&nbsp;M d’utilisateurs.
+                                • On/Off-ramp crypto & règlement stablecoin ; atteindre 10&nbsp;M d’utilisateurs.
                             </p>
                         </div>
                         <div className="card">

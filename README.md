@@ -173,7 +173,7 @@ announcement that new Live payments are enabled.
 ## Business API search visibility
 
 The English and French FAQ titles, summaries and selected questions describe
-Business APIs for Mobile Money and stablecoins, fees, Sandbox testing, account eligibility
+Mobile Money and crypto Business APIs, fees, Sandbox testing, account eligibility
 and DR Congo / RDC coverage in natural language. Keep identity checks, variable
 route fees and Live-readiness conditions beside the corresponding answers.
 Contextual links lead to the matching published integration guide. Preserve the

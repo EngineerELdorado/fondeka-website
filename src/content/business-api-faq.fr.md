@@ -1,6 +1,6 @@
-# FAQ API Business Fondeka : Mobile Money, stablecoins et frais
+# FAQ API Business Fondeka : Mobile Money, crypto et frais
 
-Comprenez l’intégration des paiements Mobile Money et stablecoins avec Fondeka en RDC et dans les pays africains pris en charge : frais, conditions d’accès et tests en Sandbox.
+Comprenez l’intégration des paiements Mobile Money et crypto avec Fondeka en RDC et dans les pays africains pris en charge : frais, conditions d’accès et tests en Sandbox.
 
 Fondeka a conçu cette API pour les **étudiants, freelances, petites entreprises et startups qui ne disposent pas encore des documents administratifs nécessaires à une intégration directe avec de nombreux agrégateurs de paiement**. Vous pouvez développer et tester vos paiements avec Fondeka, puis passer aux paiements réels lorsque votre compte et les routes concernées sont prêts.
 
@@ -10,7 +10,7 @@ Ce guide explique les fonctionnalités, l’accès payant, les frais, les pays c
 
 | Question | Réponse courte |
 | --- | --- |
-| Que puis-je créer ? | Des encaissements et paiements sortants via Mobile Money et en stablecoins reliés à votre application. |
+| Que puis-je créer ? | Des encaissements et paiements sortants Mobile Money et crypto reliés à votre application. |
 | À qui s’adresse l’API ? | Aux étudiants, freelances, développeurs indépendants, petites entreprises et jeunes startups, y compris celles dont les documents sont encore en préparation. |
 | Pourquoi payer l’accès ? | Fondeka simplifie l’intégration et le travail opérationnel nécessaires pour se connecter aux agrégateurs de paiement. |
 | Quels sont les frais par opération ? | En moyenne, environ 3 % pour l’agrégateur et 2 % pour Fondeka, regroupés en un seul frais d’environ 5 %. Les frais réels varient selon l’opérateur et la route. |
@@ -22,7 +22,7 @@ Ce guide explique les fonctionnalités, l’accès payant, les frais, les pays c
 
 ### 1. Qu’est-ce que l’API Business Fondeka ?
 
-L’API Business Fondeka est une API REST pour encaisser les paiements des clients et envoyer les paiements sortants Mobile Money et stablecoins pris en charge depuis votre site ou application.
+L’API Business Fondeka est une API REST pour encaisser les paiements des clients et envoyer les paiements sortants Mobile Money et crypto pris en charge depuis votre site ou application.
 
 Par exemple, un client commande sur votre site. Votre serveur demande à Fondeka d’encaisser le paiement avec un moyen compatible. Fondeka traite la demande et informe votre serveur lorsque le résultat est connu. Votre application peut alors mettre à jour la commande.
 
@@ -67,8 +67,8 @@ Les guides publiés décrivent quatre parcours principaux :
 | --- | --- | --- |
 | Encaissement Mobile Money | Demande un paiement au compte Mobile Money compatible d’un client. | Un client paie une commande avec son téléphone. |
 | Paiement sortant Mobile Money | Envoie de l’argent au compte Mobile Money compatible d’un bénéficiaire. | Votre application paie un fournisseur. |
-| Encaissement en stablecoins | Crée des instructions de paiement en stablecoins pour un prix exprimé en monnaie fiat. | Un client règle une facture en USD avec un actif et un réseau pris en charge. |
-| Paiement sortant en stablecoins | Utilise un solde fiat pour envoyer le montant en stablecoins coté à une adresse compatible. | Votre application paie un bénéficiaire éligible sur le réseau sélectionné. |
+| Encaissement crypto | Crée des instructions crypto pour un prix exprimé en monnaie fiat. | Un client règle une facture en USD avec un actif et un réseau pris en charge. |
+| Paiement sortant crypto | Utilise un solde fiat pour envoyer le montant crypto coté à une adresse compatible. | Votre application paie un bénéficiaire éligible sur le réseau sélectionné. |
 
 L’API propose aussi la recherche de paiements, la consultation des soldes et des outils de test Sandbox.
 
@@ -86,7 +86,7 @@ Selon l’offre affichée pour votre compte, l’API peut être incluse dans un 
 
 ### 9. L’API comprend-elle toutes les fonctions de l’application Fondeka ?
 
-Cette API couvre les encaissements et paiements sortants via Mobile Money et en stablecoins pris en charge. Les cartes et autres produits de l’application ont leurs propres règles et interfaces.
+Cette API couvre les encaissements et paiements sortants Mobile Money et crypto pris en charge. Les cartes et autres produits de l’application ont leurs propres règles et interfaces.
 
 La présence d’une fonction dans l’application ou d’un nom dans une liste technique ne garantit pas sa disponibilité dans l’API Business. Consultez le catalogue et les guides actuels.
 
@@ -151,9 +151,9 @@ Utilisez la devise fiat acceptée par la route de paiement et de règlement sél
 
 La présence d’une devise dans les portefeuilles ou un exemple ne suffit pas. Vérifiez la conversion, les frais et la disponibilité pour votre requête réelle. Affichez clairement la devise à côté de chaque montant.
 
-### 17. Quels stablecoins et réseaux puis-je utiliser ?
+### 17. Quels actifs crypto et réseaux puis-je utiliser ?
 
-Utilisez les moyens de paiement en stablecoins et réseaux compatibles actuellement renvoyés pour votre compte. Les guides donnent des exemples, notamment l’USDT sur TRC20, sans constituer un catalogue permanent.
+Utilisez les moyens crypto et réseaux compatibles actuellement renvoyés pour votre compte. Les guides donnent des exemples, notamment l’USDT sur TRC20, sans constituer un catalogue permanent.
 
 L’actif et le réseau doivent correspondre. La prise en charge d’un jeton sur un réseau ne garantit pas sa prise en charge sur un autre. Présentez exactement le réseau, l’adresse, le montant en jetons et l’expiration renvoyés.
 
@@ -217,7 +217,7 @@ Après confirmation du paiement et activation, vous accédez à l’espace de ge
 2. **La gestion des identifiants API**, distincts en Sandbox et Live, selon les règles du compte.
 3. **Un secret de signature webhook distinct**, pour vérifier les notifications.
 4. **Les guides des quatre parcours**, ainsi que les montants, statuts et erreurs.
-5. **Le catalogue des moyens de paiement en stablecoins et des réseaux blockchain disponibles**, avec leurs identifiants et frais actuels.
+5. **Le catalogue des moyens et réseaux crypto disponibles**, avec leurs identifiants et frais actuels.
 6. **Les outils Sandbox** : approvisionnement virtuel, soldes, historique et scénarios pris en charge.
 7. **Les vues Portefeuilles et Transactions API**, avec l’environnement sélectionné clairement indiqué.
 8. **Les contrôles des identifiants**, dont la modification du webhook et la révocation d’une clé.
@@ -244,7 +244,7 @@ La Sandbox dispose d’un approvisionnement virtuel pour les tests. Ces fonds ne
 
 ### 29. Comment payer l’accès ?
 
-Utilisez les moyens proposés sur l’écran d’activation. Selon la disponibilité, ils peuvent comprendre un solde Fondeka, Mobile Money, les stablecoins ou des instructions de virement bancaire.
+Utilisez les moyens proposés sur l’écran d’activation. Selon la disponibilité, ils peuvent comprendre un solde Fondeka, Mobile Money, la crypto ou des instructions de virement bancaire.
 
 Vérifiez le montant d’accès, les frais de traitement et le total avant de confirmer. Suivez exactement les instructions. Les moyens d’achat de l’accès sont distincts des moyens que votre application peut utiliser via l’API.
 
@@ -258,7 +258,7 @@ Certains moyens aboutissent de manière asynchrone. La soumission du paiement ou
 
 Oui. Un paiement accepté et en attente doit être repris avec sa référence et ses instructions existantes. Fermer l’écran ne l’annule pas automatiquement.
 
-À votre retour, vérifiez ce paiement avant d’en démarrer un autre. Si vous avez déjà effectué un virement ou un transfert de stablecoins, ne l’envoyez pas à nouveau simplement parce que l’écran indique encore une attente.
+À votre retour, vérifiez ce paiement avant d’en démarrer un autre. Si vous avez déjà effectué un virement ou un transfert crypto, ne l’envoyez pas à nouveau simplement parce que l’écran indique encore une attente.
 
 ### 32. Que se passe-t-il si le prix change pendant un achat en attente ?
 
@@ -280,7 +280,7 @@ Votre projet doit correspondre aux parcours pris en charge. Si vous prévoyez de
 
 ## Frais de l’API Business et exemples
 
-### 35. Quels sont les frais API pour les paiements via Mobile Money et en stablecoins ?
+### 35. Quels sont les frais API pour les paiements Mobile Money et crypto ?
 
 Fondeka regroupe les frais de l’agrégateur et ses propres frais en un seul montant par opération de paiement. La moyenne consolidée est d’environ 5 % ; le taux réel dépend de l’opérateur et de la route.
 
@@ -314,7 +314,7 @@ Appliquer systématiquement 5 % dans votre code serait donc trompeur. La moyenne
 
 ### 39. Où consulter les frais API par opérateur et route de paiement ?
 
-Après activation de l’accès, ouvrez **Guides API → Moyens de paiement disponibles** dans le portail Business. Consultez l’opérateur ou le moyen de paiement en stablecoins, pour l’opération et la devise voulues.
+Après activation de l’accès, ouvrez **Guides API → Moyens de paiement disponibles** dans le portail Business. Consultez l’opérateur ou le moyen crypto, pour l’opération et la devise voulues.
 
 Un catalogue ou une fourchette aide à comprendre le prix. Le montant et la destination réels peuvent modifier le routage et le calcul final. Utilisez les montants actuels calculés par le serveur plutôt qu’une estimation issue de la FAQ ou d’une ancienne capture.
 
@@ -344,7 +344,7 @@ Supposons que les frais renvoyés soient de 5 USD dans chaque exemple :
 | Paiement sortant, EXCLUSIVE | 100 USD nets | 5 USD | Le portefeuille est débité de 105 USD | Le bénéficiaire reçoit la valeur cotée de 100 USD |
 | Paiement sortant, INCLUSIVE | Budget total de 100 USD | 5 USD | Le portefeuille est débité de 100 USD | Le bénéficiaire reçoit la valeur cotée de 95 USD |
 
-Les frais sont supposés déjà calculés. Ces exemples ne signifient pas que toute demande de 100 USD entraîne 5 USD de frais. En stablecoins, le montant en jetons provient des instructions de conversion renvoyées.
+Les frais sont supposés déjà calculés. Ces exemples ne signifient pas que toute demande de 100 USD entraîne 5 USD de frais. En crypto, le montant en jetons provient des instructions de conversion renvoyées.
 
 ### 43. Que signifient « amount », « fee » et « grossAmount » ?
 
@@ -361,11 +361,11 @@ Les requêtes utilisent les unités monétaires normales : `10` avec `currency: 
 
 [Lire le guide des montants et modes de frais en anglais](https://web.fondeka.com/docs/business-api/concepts.md).
 
-### 44. Les conversions de devises ou taux de conversion des stablecoins influencent-ils le résultat ?
+### 44. Les conversions de devises ou taux crypto influencent-ils le résultat ?
 
-Oui. Le montant fiat demandé, la route, une éventuelle conversion et les instructions de paiement en stablecoins ont des rôles différents.
+Oui. Le montant fiat demandé, la route, une éventuelle conversion et les instructions crypto ont des rôles différents.
 
-Utilisez les montants et devises renvoyés pour le paiement réel. En stablecoins, suivez la quantité de jetons, l’actif et le réseau indiqués. Ne supposez pas que 100 USD équivalent à 100 jetons, qu’un taux vaut toujours 1:1 ou qu’un taux de test est un cours de marché.
+Utilisez les montants et devises renvoyés pour le paiement réel. En crypto, suivez la quantité de jetons, l’actif et le réseau indiqués. Ne supposez pas que 100 USD équivalent à 100 jetons, qu’un taux vaut toujours 1:1 ou qu’un taux de test est un cours de marché.
 
 ### 45. Le frais consolidé inclut-il tous les frais externes à Fondeka ?
 
@@ -381,7 +381,7 @@ Les frais d’un encaissement ne rendent pas le paiement sortant suivant gratuit
 
 ### 47. Les frais sont-ils permanents et remboursés automatiquement en cas d’échec ?
 
-Consultez les tarifs actuels pour chaque nouvelle opération. Un paiement API accepté conserve son prix accepté malgré un changement ultérieur de configuration. Les montants rapprochés d’un encaissement en stablecoins terminé peuvent toutefois différer de l’estimation initiale en cas de sous-paiement ou de trop-perçu.
+Consultez les tarifs actuels pour chaque nouvelle opération. Un paiement API accepté conserve son prix accepté malgré un changement ultérieur de configuration. Les montants rapprochés d’un encaissement crypto terminé peuvent toutefois différer de l’estimation initiale en cas de sous-paiement ou de trop-perçu.
 
 Un statut d’échec ne prouve pas que les fonds ou frais ont été restitués. Le remboursement dépend de l’opération et de la politique applicable. Vérifiez le portefeuille et contactez le support en cas de doute. N’envoyez pas automatiquement un paiement compensatoire.
 
@@ -427,7 +427,7 @@ Configurez explicitement l’environnement sur votre serveur. Stockez séparéme
 
 Non. Un outil d’approvisionnement virtuel ajoute des fonds de test au portefeuille de la devise choisie pour tester les paiements sortants et les calculs.
 
-Ces fonds n’ont aucune valeur réelle. Ils ne modifient pas votre solde réel, ne paient aucun achat réel et ne peuvent pas être retirés. Utilisez uniquement les outils Sandbox ; n’envoyez jamais d’argent ou de stablecoins réels vers une instruction Sandbox.
+Ces fonds n’ont aucune valeur réelle. Ils ne modifient pas votre solde réel, ne paient aucun achat réel et ne peuvent pas être retirés. Utilisez uniquement les outils Sandbox ; n’envoyez jamais d’argent ou de crypto réels vers une instruction Sandbox.
 
 ### 54. Puis-je tester les conversions en Sandbox ?
 
@@ -437,13 +437,13 @@ Ces conversions servent à tester les montants, soldes et historiques. Elles n�
 
 ### 55. Puis-je tester les échecs, pas seulement les paiements réussis ?
 
-Oui. Le catalogue d’erreurs décrit les simulations compatibles avec l’opération : rejet, fonds insuffisants, annulation, facture en stablecoins expirée, problème réseau ou confirmations en attente, par exemple.
+Oui. Le catalogue d’erreurs décrit les simulations compatibles avec l’opération : rejet, fonds insuffisants, annulation, facture crypto expirée, problème réseau ou confirmations en attente, par exemple.
 
 Utilisez l’en-tête documenté `X-Simulate-Error-Code` avec une valeur prise en charge. Certaines simulations rejettent immédiatement la requête ; d’autres acceptent le paiement puis produisent un résultat ultérieur. Votre application doit gérer ces deux situations.
 
 ### 56. Puis-je tester un paiement qui reste en attente ?
 
-Oui, lorsqu’un scénario compatible est annoncé dans le catalogue d’erreurs. Par exemple, une simulation de confirmations de transactions en stablecoins en attente maintient le statut `PROCESSING`, sans événement de réussite ou d’échec final.
+Oui, lorsqu’un scénario compatible est annoncé dans le catalogue d’erreurs. Par exemple, une simulation de confirmations crypto en attente maintient le statut `PROCESSING`, sans événement de réussite ou d’échec final.
 
 Cela permet de vérifier que votre application ne livre pas, ne libère pas de fonds et ne soumet pas un paiement sortant en double pendant l’attente. L’expiration de votre propre délai ne transforme pas le paiement en réussite.
 
@@ -455,7 +455,7 @@ Ce sont des données de test, pas une offre commerciale. Utilisez les frais Live
 
 ### 58. Un succès Sandbox prouve-t-il qu’un opérateur acceptera le paiement Live ?
 
-Non. La Sandbox teste le parcours sans requête auprès d’un fournisseur réel. Elle ne prouve pas l’acceptation d’un numéro, d’une adresse de portefeuille de stablecoins, d’un couple pays/devise ou d’un montant réels.
+Non. La Sandbox teste le parcours sans requête auprès d’un fournisseur réel. Elle ne prouve pas l’acceptation d’un numéro, d’une adresse crypto, d’un couple pays/devise ou d’un montant réels.
 
 Avant le lancement, confirmez la route, l’éligibilité, les limites, frais et disponibilité Live. Lorsque le service est activé, vérifiez le parcours concerné avec une petite opération réelle adaptée.
 
@@ -553,7 +553,7 @@ L’API utilise HTTPS et JSON : tout langage ou framework qui les prend en charg
 
 La documentation fournit aussi une référence OpenAPI et une collection Postman Sandbox. Ces aides ne remplacent pas une configuration sécurisée, des enregistrements durables, la gestion des erreurs et un récepteur webhook vérifié pour la production.
 
-## Encaissements Mobile Money et en stablecoins
+## Encaissements Mobile Money et crypto
 
 ### 72. Comment accepter les paiements Mobile Money sur mon site avec Fondeka ?
 
@@ -565,9 +565,9 @@ Selon l’opérateur, le client doit approuver sur son téléphone. Votre applic
 
 ### 73. Mon client doit-il avoir un compte Fondeka pour payer ?
 
-Les clients des parcours documentés Mobile Money et en stablecoins n’ont pas besoin de compte marchand Fondeka ni d’accès à votre portail Business. Votre entreprise détient le compte et les identifiants API.
+Les clients des parcours documentés Mobile Money et crypto n’ont pas besoin de compte marchand Fondeka ni d’accès à votre portail Business. Votre entreprise détient le compte et les identifiants API.
 
-En Mobile Money, le payeur utilise le compte compatible associé à son téléphone. En stablecoins, il suit les instructions de facture depuis un portefeuille ou service externe adapté. Il doit toujours respecter les exigences du moyen utilisé.
+En Mobile Money, le payeur utilise le compte compatible associé à son téléphone. En crypto, il suit les instructions de facture depuis un portefeuille ou service externe adapté. Il doit toujours respecter les exigences du moyen utilisé.
 
 ### 74. Quel format de numéro de téléphone utiliser ?
 
@@ -581,21 +581,21 @@ Le paiement peut échouer ou expirer selon le résultat de l’opérateur. Affic
 
 Tant que le résultat final n’est pas établi, ne lancez pas automatiquement une demande de remplacement. Après un échec confirmé, si le client veut réessayer, créez volontairement une nouvelle tentative avec sa propre identité.
 
-### 76. Comment accepter un paiement en stablecoins pour une facture en devise fiat ?
+### 76. Comment accepter un paiement crypto pour une facture en devise fiat ?
 
-Vous demandez un prix en devise fiat, par exemple 25 USD, puis choisissez un moyen de paiement en stablecoins et un réseau compatibles. Fondeka prépare les instructions de paiement de manière asynchrone.
+Vous demandez un prix en devise fiat, par exemple 25 USD, puis choisissez un moyen crypto et un réseau compatibles. Fondeka prépare les instructions de paiement de manière asynchrone.
 
 Lorsqu’elles sont disponibles, affichez l’actif, le réseau, l’adresse, la quantité de jetons, l’expiration ou le lien de facture renvoyés. N’inventez pas d’adresse, ne substituez pas de réseau et ne calculez pas les jetons à partir d’un taux supposé.
 
-[Lire le guide d’encaissement en stablecoins en anglais](https://web.fondeka.com/docs/business-api/guides/crypto-collection.md).
+[Lire le guide d’encaissement crypto en anglais](https://web.fondeka.com/docs/business-api/guides/crypto-collection.md).
 
 ### 77. « 25 USD payés en USDT » signifie-t-il exactement 25 USDT ?
 
-Utilisez le montant en jetons renvoyé. Les champs `amount` et `currency` décrivent la valeur fiat ; les instructions de paiement en stablecoins décrivent le transfert à effectuer.
+Utilisez le montant en jetons renvoyé. Les champs `amount` et `currency` décrivent la valeur fiat ; les instructions crypto décrivent le transfert à effectuer.
 
 Le mode de frais, la conversion et la route peuvent modifier la quantité. Même si un jeton cherche à suivre une devise, affichez les instructions cotées plutôt que de supposer un rapport universel de 1:1.
 
-### 78. Que faire en cas de sous-paiement, trop-perçu ou facture en stablecoins expirée ?
+### 78. Que faire en cas de sous-paiement, trop-perçu ou facture crypto expirée ?
 
 Consultez le résultat final réel. Le montant d’un encaissement terminé correspond au règlement net rapproché, qui peut différer de l’estimation initiale en cas de sous-paiement ou de trop-perçu.
 
@@ -607,7 +607,7 @@ Lorsque votre serveur a confirmé que le bon paiement est `COMPLETED`, appartien
 
 Une page de succès, une capture client, une réponse HTTP 202 ou un webhook non vérifié ne suffisent pas. Conservez le lien entre commande et paiement et vérifiez le règlement terminé avant de livrer.
 
-## Paiements sortants Mobile Money et en stablecoins
+## Paiements sortants Mobile Money et crypto
 
 ### 80. Comment envoyer un paiement sortant Mobile Money avec l’API ?
 
@@ -617,13 +617,13 @@ Le portefeuille doit couvrir le débit brut, frais compris. À l’acceptation, 
 
 [Lire le guide des paiements sortants Mobile Money en anglais](https://web.fondeka.com/docs/business-api/guides/mobile-money-payout.md).
 
-### 81. Comment envoyer un paiement en stablecoins depuis un portefeuille fiat Fondeka ?
+### 81. Comment envoyer un paiement crypto depuis un portefeuille fiat Fondeka ?
 
-Vous précisez le montant fiat à utiliser, le moyen de paiement en stablecoins et le réseau blockchain compatibles, ainsi que l’adresse du bénéficiaire. L’opération applique la conversion cotée et réserve ou débite le montant fiat brut du portefeuille.
+Vous précisez le montant fiat à utiliser, le moyen et réseau crypto compatibles et l’adresse du bénéficiaire. L’opération applique la conversion cotée et réserve ou débite le montant fiat brut du portefeuille.
 
 Le bénéficiaire reçoit la quantité de jetons cotée sur le réseau choisi. Vérifiez soigneusement l’adresse et le réseau : une erreur peut être irrécupérable. Des adresses d’apparence similaire ne prouvent pas leur compatibilité.
 
-[Lire le guide des paiements sortants en stablecoins en anglais](https://web.fondeka.com/docs/business-api/guides/crypto-payout.md).
+[Lire le guide des paiements sortants crypto en anglais](https://web.fondeka.com/docs/business-api/guides/crypto-payout.md).
 
 ### 82. Dois-je approvisionner le portefeuille avant un paiement sortant ?
 
@@ -659,7 +659,7 @@ Contactez le support avec la référence. La récupération dépend du statut, d
 
 ### 87. Où va l’argent encaissé ?
 
-Un encaissement terminé crédite le portefeuille fiat concerné du compte Fondeka propriétaire du Business, selon le règlement confirmé. Le parcours de paiement en stablecoins documenté règle les fonds confirmés en monnaie fiat.
+Un encaissement terminé crédite le portefeuille fiat concerné du compte Fondeka propriétaire du Business, selon le règlement confirmé. Le parcours crypto documenté règle les fonds confirmés en monnaie fiat.
 
 La soumission seule ne rend pas l’argent disponible. Vérifiez la fin, la devise réglée et le net réel. Pour plusieurs Business ou commandes, conservez vos propres enregistrements d’affectation.
 
@@ -669,13 +669,13 @@ Le parcours documenté crédite le portefeuille du compte Fondeka. Ce crédit ne
 
 Un transfert ultérieur constitue une action distincte, via un parcours de compte ou paiement sortant pris en charge, avec ses frais, disponibilités et conditions. Confirmez tout besoin de règlement bancaire particulier avant de construire vos opérations autour de cette hypothèse.
 
-### 89. Quelle différence entre devise de paiement, devise du portefeuille et stablecoin ?
+### 89. Quelle différence entre devise de paiement, devise du portefeuille et actif crypto ?
 
 Ces éléments décrivent différentes parties de l’opération :
 
 - La **devise fiat de la requête ou du portefeuille** représente la valeur monétaire, par exemple USD, CDF ou KES.
-- Le **moyen de paiement** identifie l’opérateur ou le stablecoin utilisé.
-- Le **réseau blockchain et le montant en jetons**, le cas échéant, décrivent les instructions blockchain.
+- Le **moyen de paiement** identifie l’opérateur ou l’actif crypto utilisé.
+- Le **réseau crypto et le montant en jetons**, le cas échéant, décrivent les instructions blockchain.
 
 Gardez-les distincts dans votre application. Sélectionner un moyen USDT ne signifie pas remplacer la devise fiat USD de la requête par `USDT`.
 
@@ -693,7 +693,7 @@ Dans un même environnement, les soldes concernés appartiennent au compte propr
 
 ### 92. Combien de temps prend un paiement et quelles limites s’appliquent ?
 
-Le délai dépend du moyen, de l’approbation client, du fournisseur et, en stablecoins, des confirmations réseau. Il n’existe pas de délai unique pour tous les pays et opérations.
+Le délai dépend du moyen, de l’approbation client, du fournisseur et, en crypto, des confirmations réseau. Il n’existe pas de délai unique pour tous les pays et opérations.
 
 Les minimums, maximums, vérifications et conditions de solde varient aussi selon la route et le compte. Vérifiez votre cas actuel. Une requête acceptée peut rester non résolue : l’expiration d’un délai dans votre interface ne prouve pas un échec.
 
@@ -701,7 +701,7 @@ Les minimums, maximums, vérifications et conditions de solde varient aussi selo
 
 ### 93. Que signifient les statuts ACCEPTED, PROCESSING, COMPLETED et FAILED ?
 
-L’API Business Fondeka utilise quatre statuts pour les opérations via Mobile Money et en stablecoins :
+L’API Business Fondeka utilise quatre statuts pour les opérations Mobile Money et crypto :
 
 | Statut | Signification | Action de votre application |
 | --- | --- | --- |
@@ -877,7 +877,7 @@ Incluez :
 - L’opération : encaissement, paiement sortant, activation, gestion d’identifiants ou autre.
 - La référence de paiement ou d’achat Fondeka, si elle existe.
 - L’identifiant de requête, le code d’erreur et la date et l’heure approximatives.
-- Le pays, l’opérateur ou le réseau blockchain, la devise et le montant concernés, si utiles.
+- Le pays, l’opérateur ou le réseau crypto, la devise et le montant concernés, si utiles.
 - Les vérifications déjà effectuées, avec tous les secrets retirés des captures et exemples.
 
 Ces éléments aident à distinguer un paiement en traitement d’un problème d’accès, de configuration, d’intégration ou de fournisseur.
