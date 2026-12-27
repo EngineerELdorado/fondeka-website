@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import DownloadAppButton from '@/components/DownloadAppButton';
 import { getDevicePlatform } from '@/lib/appStores';
+import { isBusinessApiGuide } from '@/lib/business';
 import { useI18n } from '@/lib/i18n';
 
 export default function MobileInstallBar() {
@@ -23,7 +24,7 @@ export default function MobileInstallBar() {
 
         const syncVisibility = () => {
             frameId = null;
-            const heroCta = document.querySelector('[data-download-button="hero-home-cta"]');
+            const heroCta = document.querySelector('[data-download-button="hero-home-cta"], [data-download-button="nuru-download-cta"]');
             if (!heroCta) {
                 setShowBar(window.scrollY > 120);
                 return;
@@ -51,7 +52,7 @@ export default function MobileInstallBar() {
         };
     }, [pathname]);
 
-    if (platform === 'other' || !showBar || pathname === '/open' || pathname === '/docs/faq' || pathname === '/bill-payment-api') {
+    if (platform === 'other' || !showBar || pathname === '/open' || isBusinessApiGuide(pathname)) {
         return null;
     }
 

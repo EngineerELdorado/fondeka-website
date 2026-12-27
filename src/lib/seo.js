@@ -3,6 +3,13 @@ import { billPaymentApiMetadata, billPaymentApiUpdated } from './billPaymentApiC
 
 export const siteUrl = 'https://www.fondeka.com';
 
+const billPaymentImage = { url: '/illustrations/docs-integration.jpg', width: 1536, height: 1024 };
+const goma = {
+  '@type': 'City',
+  name: 'Goma',
+  containedInPlace: { '@type': 'Country', name: 'Democratic Republic of the Congo' },
+};
+
 export const seoKeywords = [
   'Fondeka',
   'Business API for small businesses',
@@ -142,10 +149,20 @@ export const serviceSeo = {
   },
   bills: {
     path: '/bills',
+    lastModified: '2026-12-27',
     name: 'Bill Payments',
-    title: 'Bill Payments in Congo: SOCODEE, Virunga, SNEL, Canal Plus | Fondeka',
+    image: billPaymentImage,
+    title: 'Pay Bills in DR Congo | NURU, SOCODEE, Virunga, SNEL & CANAL+ | Fondeka',
     description:
-      'Pay supported SOCODEE, Virunga, SNEL, Canal Plus, electricity, water, TV, internet, airtime, data, and digital product bills from one Fondeka account.',
+      'Pay for NURU electricity in Goma or settle SOCODEE, Virunga, SNEL and Canal Plus bills in DR Congo. Find your provider and learn how to pay with Fondeka.',
+    locales: {
+      fr: {
+        name: 'Paiement de factures',
+        title: 'Paiement en RDC | NURU, SOCODEE, Virunga, SNEL et CANAL+ | Fondeka',
+        description: 'Rechargez votre compte NURU à Goma ou payez vos factures SOCODEE, Virunga, SNEL et Canal Plus en RDC. Découvrez les étapes dans l’application Fondeka.',
+        keywords: ['paiement de factures en RDC', 'payer NURU à Goma', 'paiement électricité RDC', 'réabonnement Canal Plus'],
+      },
+    },
     keywords: [
       'bill payments Congo',
       'pay bills Congo',
@@ -158,6 +175,7 @@ export const serviceSeo = {
       'buy gift cards Africa',
       'mobile top up Congo',
       'airtime data bundles Africa',
+      'NURU electricity payment',
       'SOCODEE bill payment',
       'SOCODEE electricity payment',
       'pay SNEL online',
@@ -193,6 +211,44 @@ export const serviceSeo = {
       'Uber gift card Africa',
       'Hotels.com gift card Africa',
     ],
+  },
+  nuru: {
+    path: '/bills/nuru',
+    explicitLanguageQuery: true,
+    lastModified: '2026-12-27',
+    image: billPaymentImage,
+    areaServed: goma,
+    name: 'NURU electricity payment',
+    title: 'Pay for NURU Electricity Online in Goma, DR Congo | Fondeka',
+    description: 'Learn how to pay your NURU electricity bill in Goma with the Fondeka app. Check your customer code, top up your account and find your receipt.',
+    keywords: ['NURU electricity payment', 'how to pay NURU online', 'NURU Goma electricity top-up'],
+    locales: {
+      fr: {
+        name: 'Paiement de l’électricité NURU',
+        title: 'Payer l’électricité NURU en ligne à Goma, RDC | Fondeka',
+        description: 'Comment payer votre facture d’électricité NURU à Goma avec Fondeka ? Vérifiez votre code client, rechargez votre compte et retrouvez votre reçu.',
+        keywords: ['paiement NURU Goma', 'comment payer l’électricité NURU', 'recharge NURU en ligne'],
+      },
+    },
+  },
+  nuruApi: {
+    path: '/bill-payment-api/nuru',
+    explicitLanguageQuery: true,
+    lastModified: '2026-12-27',
+    image: billPaymentImage,
+    areaServed: goma,
+    name: 'NURU electricity payment API',
+    title: 'NURU Electricity Payment API for Goma, DR Congo | Fondeka',
+    description: 'Integrate NURU electricity payments in Goma with the Fondeka Business API. See examples for account lookup, payment requests and direct credit confirmation.',
+    keywords: ['NURU API', 'NURU electricity payment API', 'NURU bill payment integration DRC'],
+    locales: {
+      fr: {
+        name: 'API de paiement d’électricité NURU',
+        title: 'API de paiement d’électricité NURU à Goma, RDC | Fondeka',
+        description: 'Intégrez le paiement NURU à Goma avec l’API Business de Fondeka. Consultez les exemples de vérification du code client, de recharge et de suivi du paiement.',
+        keywords: ['API NURU', 'API de paiement NURU en RDC', 'intégration recharge NURU Goma'],
+      },
+    },
   },
   airtimes: {
     path: '/airtimes',
@@ -320,6 +376,7 @@ export const serviceSeo = {
   },
   billPaymentApi: {
     path: '/bill-payment-api',
+    image: billPaymentImage,
     explicitLanguageQuery: true,
     lastModified: billPaymentApiUpdated,
     ...billPaymentApiMetadata.en,
@@ -461,15 +518,17 @@ export function createServiceSchema(slug, language = 'en') {
     } : {}),
     ...(slug === 'billPaymentApi' ? {
       serviceType: lang === 'fr' ? 'API Business pour le paiement de factures d’électricité, d’eau et de télévision' : 'Business API for electricity, water and TV bill payments',
+    } : {}),
+    ...(slug === 'billPaymentApi' || slug === 'nuruApi' ? {
       audience: { '@type': 'BusinessAudience', audienceType: lang === 'fr' ? 'Entreprises et plateformes' : 'Businesses and platforms' },
     } : {}),
-    areaServed: slug === 'billPaymentApi' ? [
+    areaServed: page.areaServed || (slug === 'billPaymentApi' ? [
       { '@type': 'Country', name: 'Democratic Republic of the Congo' },
       { '@type': 'Country', name: 'Rwanda' },
     ] : [
       { '@type': 'Country', name: 'Democratic Republic of the Congo' },
       { '@type': 'Place', name: 'Africa' },
-    ],
+    ]),
     provider: {
       '@type': 'FinancialService',
       name: 'Fondeka',

@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useI18n } from '../lib/i18n';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import DownloadAppButton from "@/components/DownloadAppButton";
-import { businessAppUrl, businessApiGuidesUrl } from '@/lib/business';
+import { businessAppUrl, businessApiGuidesUrl, isBusinessApiGuide } from '@/lib/business';
 import { trackAppDownloadClick } from '@/lib/metaPixel';
 import { languagePreferenceCookie } from '@/lib/language';
 
@@ -50,8 +50,8 @@ export default function Header(){
   ];
 
   const pathname = usePathname();
-  const isApiFaq = pathname === '/docs/faq';
-  const hasLanguageLinks = isApiFaq || pathname === '/end-user-agreement' || pathname === '/bill-payment-api';
+  const isApiGuide = isBusinessApiGuide(pathname);
+  const hasLanguageLinks = isApiGuide || pathname === '/end-user-agreement' || pathname === '/bills/nuru';
   const router = useRouter();
   const sp = useSearchParams();
 
@@ -202,7 +202,7 @@ export default function Header(){
                   );
                 })}
 
-                {!isApiFaq && <a href="#download" onClick={goDownload} className="btn btn-primary w-full text-center">{t('cta.download')}</a>}
+                {!isApiGuide && <a href="#download" onClick={goDownload} className="btn btn-primary w-full text-center">{t('cta.download')}</a>}
               </div>
             </div>
         )}

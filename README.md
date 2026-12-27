@@ -66,7 +66,8 @@ Play intent with the web listing as its browser fallback.
 
 Desktop visitors, tablets, and known crawlers receive the website. `/privacy`,
 `/end-user-agreement`, `/compliance`, `/support`, and `/open` (including subpaths)
-remain directly accessible, as do `/docs/faq`, static files and app association endpoints.
+remain directly accessible, as do `/docs/faq`, `/bills/nuru`, the `/bill-payment-api`
+pages, static files and app association endpoints.
 Mobile marketing page-view pixels do not run because the redirect happens before
 the page loads.
 
@@ -114,6 +115,23 @@ individuals and students, payment gateway alternatives, API Business sans
 société, and API Business pour startups sans documents. Use actual query data
 to choose further guides or customer examples. These changes do not guarantee
 rankings, and meta keywords alone do not establish search visibility.
+
+## NURU electricity payments in Goma
+
+The customer guide at `/bills/nuru` and integration guide at
+`/bill-payment-api/nuru` use `?lang=en` and `?lang=fr` as canonical URLs.
+The customer guide covers direct credit and account verification. The API guide
+includes Sandbox request examples and links to the Business portal documentation.
+Both guides have dedicated routes so the generic provider template does not
+add meter instructions or a second service description.
+
+When the NURU payment flow changes, check both translations against the app
+and Business API bill payment guide. Update the corresponding review dates in
+`src/lib/seo.js` and `src/lib/billPaymentApiContent.js` for substantive changes.
+Run `SEO_TEST_BASE_URL=http://127.0.0.1:3000 npm run test:seo` against a running
+production build to check the rendered links, language alternates, mobile access,
+FAQ data and sitemap. After deployment, inspect the four canonical URLs in
+Search Console and compare account top-up searches with API integration searches.
 
 ## Bilingual Business API Q&A
 

@@ -59,11 +59,37 @@ test('bill-payment Business API languages have their own canonical and reciproca
     assert.match(metadata.title, /API/);
     assert.match(metadata.title, lang === 'fr' ? /RDC/ : /DR Congo/);
     assert.equal(metadata.openGraph.locale, lang === 'fr' ? 'fr_CD' : 'en_US');
+    assert.match(metadata.description, /NURU/);
     assert.match(metadata.description, /SOCODEE/);
     assert.match(metadata.description, /REGIDESO/);
     assert.ok(!/guaranteed|number one|instant|garanti|meilleur/i.test(metadata.description));
   }
-  assert.equal(serviceSeo.billPaymentApi.lastModified, '2026-12-04');
+  assert.equal(serviceSeo.billPaymentApi.lastModified, '2026-12-27');
+});
+
+const nuruGuides = { nuru: '/bills/nuru', nuruApi: '/bill-payment-api/nuru' };
+
+test('NURU customer and API guides have distinct localized metadata and Goma service areas', () => {
+  for (const [slug, path] of Object.entries(nuruGuides)) {
+    for (const lang of ['en', 'fr']) {
+      const metadata = createMetadata(slug, lang);
+      assert.equal(metadata.alternates.canonical, `${path}?lang=${lang}`);
+      assert.deepEqual(metadata.alternates.languages, {
+        en: `${path}?lang=en`, fr: `${path}?lang=fr`, 'x-default': path,
+      });
+      assert.match(metadata.title, /NURU/);
+      assert.match(metadata.title, lang === 'fr' ? /électricité.*Goma.*RDC/ : /Electricity.*Goma.*DR Congo/);
+      assert.equal(metadata.title.includes('API'), slug === 'nuruApi');
+      assert.match(metadata.description, /NURU/);
+      assert.equal(metadata.openGraph.url, siteUrl + metadata.alternates.canonical);
+      assert.ok(existsSync(new URL('../public' + metadata.openGraph.images[0].url, import.meta.url)));
+      const schema = createServiceSchema(slug, lang);
+      assert.equal(schema.url, metadata.openGraph.url);
+      assert.equal(schema.areaServed.name, 'Goma');
+      assert.equal(schema.areaServed.containedInPlace.name, 'Democratic Republic of the Congo');
+      assert.equal(schema.audience?.['@type'] === 'BusinessAudience', slug === 'nuruApi');
+    }
+  }
 });
 
 test('bill payment service describes the two documented markets without claiming Africa-wide coverage', () => {
@@ -88,6 +114,7 @@ test('bill payment pages serve crawlable localized content, links, metadata and 
     assert.match(main, new RegExp(`<main lang="${lang}"`));
     assert.equal((main.match(/<h1\b/g) || []).length, 1);
     assert.ok(main.includes(copy.title));
+    assert.ok(main.includes(`href="/bill-payment-api/nuru?lang=${lang}"`));
     for (const provider of copy.providers) {
       assert.ok(main.includes(`id="${provider.id}"`));
       assert.ok(main.includes(provider.title));
@@ -111,7 +138,54 @@ test('bill payment pages serve crawlable localized content, links, metadata and 
   }
 });
 
-test('bill-payment Business API stays accessible to mobile visitors and Googlebot', { skip: !testBaseUrl }, async () => {
+test('NURU guides and links are present before JavaScript, with matching visible FAQs', { skip: !testBaseUrl }, async () => {
+  for (const lang of ['en', 'fr']) {
+    const catalog = await (await fetch(testBaseUrl + servicePath('bills', lang))).text();
+    const catalogMain = catalog.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
+    assert.ok(catalogMain?.includes(`href="/bills/nuru?lang=${lang}"`));
+    for (const slug of Object.keys(nuruGuides)) {
+      const path = servicePath(slug, lang);
+      const response = await fetch(testBaseUrl + path, { redirect: 'manual' });
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
+      assert.ok(main?.includes(`<main lang="${lang}"`));
+      assert.equal(main.match(/<h1\b/g)?.length, 1);
+      assert.match(main, /<h1[^>]*>[^<]*NURU[^<]*Goma/);
+      assert.ok(html.includes(`<link rel="canonical" href="${siteUrl}${path}"`));
+      for (const alternate of ['en', 'fr']) {
+        const href = servicePath(slug, alternate);
+        assert.ok(html.includes(`hrefLang="${alternate}" href="${siteUrl}${href}"`));
+        assert.ok(html.includes(`href="${href}"`));
+      }
+      const related = servicePath(slug === 'nuru' ? 'nuruApi' : 'nuru', lang);
+      assert.ok(main.includes(`href="${related}"`));
+      const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+      assert.deepEqual(schemas.filter(s => s['@type'] === 'Service').map(s => s.url), [siteUrl + path]);
+      assert.equal(schemas.find(s => s['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, siteUrl + path);
+      const faq = schemas.find(s => s['@type'] === 'FAQPage');
+      assert.equal(faq.inLanguage, lang);
+      const visible = main.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, '').replaceAll('&quot;', '"');
+      for (const { name, acceptedAnswer } of faq.mainEntity) {
+        assert.ok(visible.includes(name));
+        assert.ok(visible.includes(acceptedAnswer.text));
+      }
+      if (slug === 'nuruApi') {
+        assert.ok(visible.includes('POST /bill-products/NURU/account-lookup'));
+        assert.ok(visible.includes('POST /bill-payments'));
+        assert.ok(visible.includes('"billProductCode": "NURU"'));
+        assert.ok(visible.includes('receipt.directCredit'));
+        assert.ok(main.includes(`href="https://web.fondeka.com/api-guides?lang=${lang}&amp;doc=bill-payments"`));
+      } else {
+        assert.match(visible, lang === 'fr' ? /Comment payer.*NURU/ : /How to pay.*NURU/);
+        assert.match(visible, lang === 'fr' ? /code client/ : /customer code/);
+        assert.match(visible, lang === 'fr' ? /aucun jeton/ : /no token/);
+      }
+    }
+  }
+});
+
+test('bill payment API and NURU guides stay accessible to mobile visitors and Googlebot', { skip: !testBaseUrl }, async () => {
   const agents = [
     'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',
     'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36',
@@ -119,23 +193,29 @@ test('bill-payment Business API stays accessible to mobile visitors and Googlebo
   ];
   for (const agent of agents) {
     for (const method of ['GET', 'HEAD']) {
-      const response = await fetch(`${testBaseUrl}/bill-payment-api?lang=fr`, { method, redirect: 'manual', headers: { 'User-Agent': agent } });
-      assert.equal(response.status, 200);
-      assert.equal(response.headers.get('location'), null);
+      for (const path of ['/bill-payment-api', ...Object.values(nuruGuides)]) {
+        const response = await fetch(`${testBaseUrl}${path}?lang=fr`, { method, redirect: 'manual', headers: { 'User-Agent': agent } });
+        assert.equal(response.status, 200, path);
+        assert.equal(response.headers.get('location'), null);
+      }
     }
   }
 });
 
-test('sitemap publishes both localized bill-payment Business API URLs', { skip: !testBaseUrl }, async () => {
+test('sitemap publishes both languages of the bill payment API and NURU guides', { skip: !testBaseUrl }, async () => {
   const response = await fetch(`${testBaseUrl}/sitemap.xml`);
   assert.equal(response.status, 200);
   const xml = await response.text();
-  for (const lang of ['en', 'fr']) {
-    const entry = xml.match(new RegExp(`<url>\\s*<loc>${siteUrl}/bill-payment-api\\?lang=${lang}</loc>[\\s\\S]*?</url>`))?.[0];
-    assert.ok(entry, `sitemap contains ${lang}`);
-    assert.match(entry, /<lastmod>2026-12-04T00:00:00\.000Z<\/lastmod>/);
-    for (const alternate of ['en', 'fr']) {
-      assert.ok(entry.includes(`hreflang="${alternate}" href="${siteUrl}/bill-payment-api?lang=${alternate}"`));
+  const entries = xml.match(/<url>[\s\S]*?<\/url>/g);
+  for (const slug of ['billPaymentApi', ...Object.keys(nuruGuides)]) {
+    for (const lang of ['en', 'fr']) {
+      const url = siteUrl + servicePath(slug, lang);
+      const matches = entries.filter(entry => entry.includes(`<loc>${url}</loc>`));
+      assert.equal(matches.length, 1, url);
+      assert.ok(matches[0].includes(`<lastmod>${serviceSeo[slug].lastModified}T00:00:00.000Z</lastmod>`));
+      for (const alternate of ['en', 'fr']) {
+        assert.ok(matches[0].includes(`hreflang="${alternate}" href="${siteUrl}${servicePath(slug, alternate)}"`));
+      }
     }
   }
 });

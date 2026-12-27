@@ -5,7 +5,7 @@ import { paymentApiLanguage } from './lib/paymentApiContent';
 import { languagePreferenceCookie, preferredLanguage } from './lib/language';
 import { isMaintenancePublicPath, readWebsiteMaintenance, renderMaintenanceHtml } from './lib/websiteMaintenance';
 
-// Keep app links, business bill payments, API Q&A, and legal/support pages accessible.
+// Keep app links, bill payment guides, API Q&A, and legal/support pages accessible.
 const directAccessRoutes = new Set([
     'open',
     'privacy',
@@ -73,6 +73,7 @@ export async function middleware(request) {
         process.env.MOBILE_STORE_REDIRECT_ENABLED === 'false' ||
         !isRead ||
         path === '/install/android' ||
+        path === '/bills/nuru' ||
         directAccessRoutes.has(request.nextUrl.pathname.split('/')[1])
     ) {
         return NextResponse.next();

@@ -95,6 +95,11 @@ export default function BillPaymentApiPage({ searchParams }) {
                     <dd className="mt-2 leading-relaxed text-gray-700">{provider.result}</dd>
                   </div>
                 </dl>
+                {provider.guide && (
+                  <Link href={servicePath(provider.guide, lang)} className="mt-5 inline-block font-semibold text-fondeka-green underline underline-offset-4">
+                    {provider.guideLabel}
+                  </Link>
+                )}
               </article>
             ))}
           </div>

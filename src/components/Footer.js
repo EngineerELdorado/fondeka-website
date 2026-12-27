@@ -1,7 +1,7 @@
 'use client';
 import Logo from './Logo';
 import { useI18n } from '@/lib/i18n';
-import { businessAppUrl, businessApiGuidesUrl } from '@/lib/business';
+import { businessAppUrl, businessApiGuidesUrl, isBusinessApiGuide } from '@/lib/business';
 import DownloadAppButton from "@/components/DownloadAppButton";
 import { usePathname } from 'next/navigation';
 
@@ -24,6 +24,7 @@ export default function Footer(){
           <h4 className="font-semibold mb-3">{t('nav.products')}</h4>
           <ul className="space-y-2 text-sm">
             <li><a href={`/products?lang=${lang}`} className="hover:text-fondeka-green">Catalogue</a></li>
+            <li><a href={`/bills/nuru?lang=${lang}`} className="hover:text-fondeka-green">{lang === 'fr' ? 'Payer l’électricité NURU' : 'Pay for NURU electricity'}</a></li>
             <li><a href={`/paypal-congo?lang=${lang}`} className="hover:text-fondeka-green">PayPal Congo</a></li>
             <li><a href={`/commerce?lang=${lang}`} className="hover:text-fondeka-green">Commerce</a></li>
             <li><a href={`/business?lang=${lang}`} className="hover:text-fondeka-green">{t('section.businessTitle')}</a></li>
@@ -52,7 +53,7 @@ export default function Footer(){
           <p className="text-sm text-gray-600">
             info@fondeka.com<br/>+243 991 079 097
           </p>
-          {pathname === '/docs/faq' || pathname === '/bill-payment-api' ? (
+          {isBusinessApiGuide(pathname) ? (
             <a href={businessAppUrl} className="btn btn-primary mt-6" data-api-portal-cta>{lang === 'fr' ? 'Ouvrir le portail Business' : 'Open the Business portal'}</a>
           ) : <DownloadAppButton className="mt-6" trackingId="footer-download-cta" />}
         </div>

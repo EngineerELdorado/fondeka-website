@@ -211,7 +211,7 @@ export default function Home() {
                                 {t('common.cta.explorePaymentApi')}
                             </Link>
                             <p className="mt-3"><Link href={`/docs/faq?lang=${lang}`} className="text-sm text-fondeka-green underline">{lang === 'fr' ? 'FAQ API Business : frais et tests Sandbox' : 'Business API FAQ: fees and Sandbox testing'}</Link></p>
-                            <p className="mt-3"><Link href={`/bill-payment-api?lang=${lang}`} className="text-sm text-fondeka-green underline">{lang === 'fr' ? 'API Business pour le paiement de factures : SOCODEE, SNEL, REGIDESO et CANAL+' : 'Business API for utility bill payments: SOCODEE, SNEL, REGIDESO and CANAL+'}</Link></p>
+                            <p className="mt-3"><Link href={`/bill-payment-api?lang=${lang}`} className="text-sm text-fondeka-green underline">{lang === 'fr' ? 'API de paiement pour NURU, SOCODEE, SNEL, REGIDESO et CANAL+' : 'Bill payment API for NURU, SOCODEE, SNEL, REGIDESO and CANAL+'}</Link></p>
                         </div>
                     </div>
                 </div>
