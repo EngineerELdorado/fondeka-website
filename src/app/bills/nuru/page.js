@@ -21,6 +21,7 @@ const content = {
     notice: 'If the name is wrong or missing, stop and check the code. A credit to the wrong NURU account cannot be reversed.',
     questions: 'NURU electricity payments in Goma',
     faqs: [
+      { q: 'Which provider should I choose for “Nuru energie” in Goma?', a: 'Select NURU under Electricity in Fondeka. Virunga Energies is a separate provider in Goma. Check the name shown for your NURU customer code before you pay.' },
       { q: 'What is my NURU customer code?', a: 'It’s your NURU account number, a code of 1 to 10 digits. If you’re unsure of your code, check with NURU before paying.' },
       { q: 'How much can I add to my NURU account?', a: 'The credit can range from USD 0.50 to USD 500. Your account may have a higher minimum or a lower maximum. Use the limits shown in Fondeka after you enter your code.' },
       { q: 'Can I pay for NURU electricity with Mobile Money?', a: 'Check the payment methods in Fondeka after entering your amount. If Mobile Money is available, choose your provider and review any fees and the total before authorizing the payment.' },
@@ -48,6 +49,7 @@ const content = {
     notice: 'Si le nom est incorrect ou absent, arrêtez-vous et vérifiez le code. Une recharge envoyée au mauvais compte NURU est irréversible.',
     questions: 'Questions sur la recharge NURU à Goma',
     faqs: [
+      { q: 'Je cherche « Nuru energie » à Goma. Quel fournisseur choisir ?', a: 'Dans la rubrique Électricité de Fondeka, sélectionnez NURU. Virunga Energies est un autre fournisseur à Goma. Vérifiez le nom associé à votre code client NURU avant de payer.' },
       { q: 'Quel est mon code client NURU ?', a: 'C’est votre numéro de compte NURU. Il comporte de 1 à 10 chiffres. En cas de doute, vérifiez votre code auprès de NURU avant de payer.' },
       { q: 'Quel montant puis-je recharger sur mon compte NURU ?', a: 'Le montant de la recharge peut aller de 0,50 à 500 USD. Selon votre compte, le minimum peut être plus élevé ou le maximum plus bas. Respectez les limites indiquées dans Fondeka après la saisie du code.' },
       { q: 'Puis-je payer le courant NURU avec Mobile Money ?', a: 'Consultez les moyens de paiement proposés dans Fondeka après avoir saisi le montant. Si Mobile Money est disponible, choisissez votre opérateur et vérifiez les frais éventuels et le total avant de valider.' },

@@ -81,6 +81,10 @@ test('NURU customer and API guides have distinct localized metadata and Goma ser
       assert.match(metadata.title, lang === 'fr' ? /électricité.*Goma.*RDC/ : /Electricity.*Goma.*DR Congo/);
       assert.equal(metadata.title.includes('API'), slug === 'nuruApi');
       assert.match(metadata.description, /NURU/);
+      if (lang === 'fr') {
+        assert.match(metadata.title, /NURU Énergie/);
+        assert.match(metadata.description, /Nuru Énergie/);
+      }
       assert.equal(metadata.openGraph.url, siteUrl + metadata.alternates.canonical);
       assert.ok(existsSync(new URL('../public' + metadata.openGraph.images[0].url, import.meta.url)));
       const schema = createServiceSchema(slug, lang);
@@ -115,6 +119,7 @@ test('bill payment pages serve crawlable localized content, links, metadata and 
     assert.equal((main.match(/<h1\b/g) || []).length, 1);
     assert.ok(main.includes(copy.title));
     assert.ok(main.includes(`href="/bill-payment-api/nuru?lang=${lang}"`));
+    if (lang === 'fr') assert.match(main, /href="\/bill-payment-api\/nuru\?lang=fr"[^>]*>[^<]*Nuru Énergie/);
     for (const provider of copy.providers) {
       assert.ok(main.includes(`id="${provider.id}"`));
       assert.ok(main.includes(provider.title));
@@ -143,6 +148,7 @@ test('NURU guides and links are present before JavaScript, with matching visible
     const catalog = await (await fetch(testBaseUrl + servicePath('bills', lang))).text();
     const catalogMain = catalog.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
     assert.ok(catalogMain?.includes(`href="/bills/nuru?lang=${lang}"`));
+    if (lang === 'fr') assert.match(catalogMain, /href="\/bills\/nuru\?lang=fr"[^>]*>[^<]*Nuru Énergie/);
     for (const slug of Object.keys(nuruGuides)) {
       const path = servicePath(slug, lang);
       const response = await fetch(testBaseUrl + path, { redirect: 'manual' });
@@ -165,6 +171,8 @@ test('NURU guides and links are present before JavaScript, with matching visible
       assert.equal(schemas.find(s => s['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, siteUrl + path);
       const faq = schemas.find(s => s['@type'] === 'FAQPage');
       assert.equal(faq.inLanguage, lang);
+      const alias = faq.mainEntity.find(question => question.name.includes('Nuru energie'));
+      assert.match(alias?.acceptedAnswer.text, slug === 'nuruApi' ? /NURU.*billProductCode/ : /NURU/);
       const visible = main.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, '').replaceAll('&quot;', '"');
       for (const { name, acceptedAnswer } of faq.mainEntity) {
         assert.ok(visible.includes(name));

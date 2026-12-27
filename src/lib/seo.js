@@ -225,9 +225,9 @@ export const serviceSeo = {
     locales: {
       fr: {
         name: 'Paiement de l’électricité NURU',
-        title: 'Payer l’électricité NURU en ligne à Goma, RDC | Fondeka',
-        description: 'Comment payer votre facture d’électricité NURU à Goma avec Fondeka ? Vérifiez votre code client, rechargez votre compte et retrouvez votre reçu.',
-        keywords: ['paiement NURU Goma', 'comment payer l’électricité NURU', 'recharge NURU en ligne'],
+        title: 'NURU Énergie | Payer l’électricité à Goma, RDC | Fondeka',
+        description: 'Vous cherchez Nuru Énergie à Goma ? Sélectionnez NURU dans Fondeka, vérifiez votre code client et rechargez votre compte d’électricité en ligne.',
+        keywords: ['paiement NURU Goma', 'comment payer l’électricité NURU', 'recharge NURU en ligne', 'payer Nuru energie'],
       },
     },
   },
@@ -244,9 +244,9 @@ export const serviceSeo = {
     locales: {
       fr: {
         name: 'API de paiement d’électricité NURU',
-        title: 'API de paiement d’électricité NURU à Goma, RDC | Fondeka',
-        description: 'Intégrez le paiement NURU à Goma avec l’API Business de Fondeka. Consultez les exemples de vérification du code client, de recharge et de suivi du paiement.',
-        keywords: ['API NURU', 'API de paiement NURU en RDC', 'intégration recharge NURU Goma'],
+        title: 'NURU Énergie | API de paiement d’électricité à Goma, RDC | Fondeka',
+        description: 'Intégrez les paiements Nuru Énergie à Goma avec l’API Business de Fondeka. Utilisez le code produit NURU pour vérifier le compte et suivre la recharge.',
+        keywords: ['API NURU', 'API de paiement NURU en RDC', 'intégration recharge NURU Goma', 'API Nuru energie'],
       },
     },
   },

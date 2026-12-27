@@ -155,7 +155,7 @@ export const billPaymentApiContent = {
         body: 'Permettez aux clients de recharger un compte NURU à Goma depuis votre application. Sélectionnez NURU dans votre catalogue activé pour la RDC.',
         account: 'Vérifiez le code client de 1 à 10 chiffres en conservant les zéros au début. Demandez au payeur de confirmer le nom et le code avant l’envoi. Une recharge envoyée au mauvais compte est irréversible.',
         result: 'NURU crédite directement le compte sans jeton à saisir. Attendez la confirmation et conservez la référence du fournisseur avec le reçu.',
-        guide: 'nuruApi', guideLabel: 'Voir les exemples de requêtes pour l’API NURU',
+        guide: 'nuruApi', guideLabel: 'Intégrer les paiements Nuru Énergie par API',
       },
       {
         id: 'socodee', name: 'SOCODEE', market: 'RDC · électricité',

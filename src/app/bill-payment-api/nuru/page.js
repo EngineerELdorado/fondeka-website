@@ -27,6 +27,7 @@ const content = {
     result: 'HTTP 202 means Fondeka accepted the request for processing. Wait for COMPLETED before showing a successful recharge. The payment record includes receipt.directCredit and receipt.providerReference. The optional receipt.receiptUrl can appear later.',
     questions: 'NURU API integration questions',
     faqs: [
+      { q: 'Which product code should I use for “Nuru energie” in Goma?', a: 'Use NURU for billProductCode. If your app lets customers search for Nuru Énergie, map that search to the NURU product in your DR Congo catalog. Keep the customer code in accountNumber.' },
       { q: 'Does the NURU API return an electricity token?', a: 'No. NURU credits the verified account directly. Show the payment reference and receipt to the customer.' },
       { q: 'What amounts does NURU accept?', a: 'NURU credits USD 0.50 to USD 500, with up to two decimal places. Apply the current limits from account lookup, which may be narrower.' },
       { q: 'What if the payment request times out?', a: 'If you lost the response, retry with the same Idempotency-Key and identical payload. If you have a reference and the status is ACCEPTED or PROCESSING, check that payment. Do not start a replacement while the outcome is uncertain.' },
@@ -59,6 +60,7 @@ const content = {
     result: 'Le statut HTTP 202 indique que Fondeka a accepté la demande pour traitement. Attendez le statut COMPLETED avant de confirmer la recharge au client. Le paiement contient les champs receipt.directCredit et receipt.providerReference. Le lien facultatif receipt.receiptUrl peut apparaître plus tard.',
     questions: 'Questions sur l’intégration de l’API NURU',
     faqs: [
+      { q: 'Quel code produit utiliser pour « Nuru energie » à Goma ?', a: 'Utilisez NURU dans le champ billProductCode. Si un client recherche Nuru Énergie dans votre application, proposez le produit NURU de votre catalogue RDC. Envoyez le code client dans accountNumber.' },
       { q: 'L’API NURU renvoie-t-elle un jeton d’électricité ?', a: 'Non. NURU crédite directement le compte vérifié. Affichez la référence du paiement et le reçu au client.' },
       { q: 'Quels montants NURU accepte-t-il ?', a: 'Le montant crédité va de 0,50 à 500 USD, avec deux décimales au maximum. Appliquez les limites indiquées lors de la vérification du compte. Elles peuvent être plus restrictives.' },
       { q: 'Que faire si la requête de paiement expire ?', a: 'Si la réponse est perdue, renvoyez la même requête avec la même clé Idempotency-Key. Si vous avez une référence et que le statut est ACCEPTED ou PROCESSING, suivez ce paiement. Ne créez pas de nouveau paiement tant que le résultat reste incertain.' },
