@@ -186,7 +186,21 @@ test('production HTTP gate, exemptions, infrastructure and recovery work against
   let enabled = false;
   let invalid = false;
   let backendReads = 0;
+  let edition = 1;
   const backend = createServer((request, response) => {
+    if (request.url.startsWith('/public/terms-of-use?')) {
+      const locale = new URL(request.url, 'http://localhost').searchParams.get('lang');
+      response.setHeader('Content-Type', 'application/json');
+      if (!edition) { response.writeHead(503); response.end(); return; }
+      response.end(JSON.stringify({
+        version: edition, locale,
+        document: {
+          title: 'Agreement ' + locale + ' ' + edition, company: 'Fondeka',
+          articles: [{ title: 'Purpose', paragraphs: ['Body'], steps: ['First step'], afterSteps: ['Last paragraph'] }],
+        },
+      }));
+      return;
+    }
     backendReads++;
     const french = request.headers['accept-language'] === 'fr';
     response.setHeader('Content-Type', 'application/json');
@@ -200,7 +214,9 @@ test('production HTTP gate, exemptions, infrastructure and recovery work against
   const base = `http://127.0.0.1:${port}`;
   const next = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
     cwd: new URL('..', import.meta.url),
-    env: { ...process.env, WEBSITE_MAINTENANCE_STATUS_URL: `http://127.0.0.1:${backend.address().port}/public/website-maintenance` },
+    env: { ...process.env,
+      WEBSITE_TERMS_URL: 'http://127.0.0.1:' + backend.address().port + '/public/terms-of-use',
+      WEBSITE_MAINTENANCE_STATUS_URL: `http://127.0.0.1:${backend.address().port}/public/website-maintenance` },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let output = '';
@@ -228,7 +244,22 @@ test('production HTTP gate, exemptions, infrastructure and recovery work against
       const before = backendReads;
       const response = await fetch(`${base}${path}`, { redirect: 'manual', headers: { 'User-Agent': iphone } });
       assert.equal(response.status, 200, path);
-      assert.equal(backendReads, before, `no backend dependency for ${path}`);
+      assert.equal(backendReads, before, `no maintenance check for ${path}`);
+    }
+    for (const language of ['fr', 'en']) {
+      const url = base + '/end-user-agreement?lang=' + language;
+      for (edition of [1, 2]) {
+        const response = await fetch(url);
+        const html = await response.text();
+        assert.equal(response.status, 200);
+        assert.ok(html.includes('Agreement ' + language + ' ' + edition));
+        assert.match(html, /First step/);
+        assert.match(html, /Last paragraph/);
+      }
+      edition = 0;
+      const archive = await (await fetch(url)).text();
+      assert.match(archive, language === 'fr' ? /Version archivée/ : /Archived copy/);
+      assert.match(archive, /Article 23/);
     }
     const proxy = await fetch(`${base}/api/maintenance?lang=fr`);
     assert.equal(proxy.status, 200);

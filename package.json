@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test:terms": "node --test scripts/terms.test.mjs",
     "test:faq": "node --test scripts/api-faq.test.mjs",
     "test:language": "node --test scripts/language.test.mjs",
     "test:seo": "node --test scripts/seo.test.mjs",

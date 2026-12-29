@@ -90,10 +90,19 @@ own language and has a localized footer link, canonical URL, reciprocal language
 alternates and sitemap entry. The existing header language switch links both
 versions. The page remains accessible on mobile during the store campaign.
 
-The approved text is stored in `src/content/terms-of-use.fr.json` and
-`src/content/terms-of-use.en.json`. Preserve article numbering and the Democratic
-Republic of the Congo governing law in both versions. Article 23 sets the
-effective date by publication or availability; no calendar date is added.
+The page and its metadata fetch the published edition from the Fondeka backend.
+Use **Registration Policy Config → Edit terms** in the admin dashboard to
+preview and publish English and French together. Preserve article numbering
+and the Democratic Republic of the Congo governing law in both versions.
+Article 23 sets the effective date by publication or availability.
+
+The server uses `https://api.fondeka.com/public/terms-of-use` by default.
+Set `WEBSITE_TERMS_URL` to the full public endpoint for a local or staging
+backend. The page supplies the language query. During an outage, the website
+labels the original documents in `src/content/terms-of-use.*.json` as archived.
+Keep these copies available for maintenance. Run `npm run test:terms` and,
+after building, `MAINTENANCE_INTEGRATION=1 npm run test:maintenance` to check
+both locales, edition updates and outage behavior.
 
 ## Business API search pages
 
