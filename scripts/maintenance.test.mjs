@@ -39,6 +39,25 @@ async function withBackend(value, run) {
   try { await run(calls); } finally { globalThis.fetch = original; }
 }
 
+test('old and new email home links use the app opener when a browser intercepts the link', async () => {
+  await withBackend(off, async () => {
+    for (const [path, query] of [
+      ['/HomeScreen', '?target=home'],
+      ['/HomeScreen?source=email', '?target=home&source=email'],
+      ['/HomeScreen?source=email&target=other&secret=test', '?target=home&source=email'],
+    ]) {
+      const response = await middleware(request(path, { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile' }));
+      assert.equal(response.status, 307);
+      assert.equal(response.headers.get('location'), 'https://www.fondeka.com/open' + query);
+      assert.equal((await middleware(request('/open' + query))).headers.get('location'), null);
+    }
+    assert.equal((await middleware(request('/HomeScreen?source=push'))).headers.get('location'), null);
+  });
+  await withBackend(on, async () => {
+    assert.equal((await middleware(request('/HomeScreen?source=email'))).status, 503);
+  });
+});
+
 test('only legal and support page families bypass maintenance', () => {
   for (const path of ['/privacy', '/end-user-agreement/', '/compliance', '/support', '/support/contact']) assert.ok(isMaintenancePublicPath(path));
   for (const path of ['/', '/business', '/docs', '/docs/faq', '/open', '/install/android', '/bill-payment-api', '/privacy-settings', '/supporting']) assert.equal(isMaintenancePublicPath(path), false);

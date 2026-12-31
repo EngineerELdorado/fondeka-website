@@ -40,6 +40,14 @@ export async function middleware(request) {
         }
     }
 
+    // An email browser can intercept the verified app link. Older notices had no query string.
+    if (isRead && path === '/HomeScreen' &&
+        (!request.nextUrl.search || request.nextUrl.searchParams.get('source') === 'email')) {
+        const destination = new URL('/open?target=home', request.url);
+        if (request.nextUrl.search) destination.searchParams.set('source', 'email');
+        return NextResponse.redirect(destination, 307);
+    }
+
     if (isRead && path === '/docs') {
         const destination = new URL(businessApiGuidesUrl);
         const { searchParams } = request.nextUrl;
